@@ -96,19 +96,31 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 footer{max-width:860px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut);font-size:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 @media(max-width:640px){.hin{grid-template-columns:1fr;padding-top:22px}.badge{justify-self:center;max-width:260px}nav a{padding:10px 12px}.net{grid-template-columns:repeat(4,56px);grid-template-rows:repeat(3,56px)}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.ex{margin:10px 0 4px;padding:10px 14px;border-radius:12px;font-size:16px;line-height:1.5;border-left:5px solid}
+.ex.g{background:color-mix(in srgb,var(--grn) 11%,var(--bg));border-color:var(--grn)}
+.ex.h{background:color-mix(in srgb,var(--yel) 22%,var(--bg));border-color:#d9a400}
+.ex b{font-weight:900}
+.plan{display:inline-block;background:var(--yel);color:#14183a;font-weight:900;border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:8px}
+.mb{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}.mb i{width:18px;height:18px;border-radius:50%;display:inline-block;box-shadow:inset -3px -3px 0 rgba(0,0,0,.2)}
+.ch.ms button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ch.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ch.ms button{text-align:center;font-family:ui-monospace,monospace;letter-spacing:.08em}
+table.t{border-collapse:collapse;width:100%;font-size:15px}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.sc{overflow-x:auto}
+.star{display:block}.star svg{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hin">
     <div>
-      <h1>Ninas Mathe-Mission: Zufall</h1>
-      <p>Löse die Aufgaben, drücke <b>Prüfen</b> und lade dein Helden-Abzeichen auf. Zum Schluss wartet die Probe-LEK.</p>
+      <h1>Ninas Mathe-Mission: Zufall und Dreiecke</h1>
+      <p>Sechs Missionen, genau nach dem Plan für die LEK. Löse die Aufgaben, drücke <b>Prüfen</b> und lade dein Helden-Abzeichen auf. Zum Schluss wartet die Probe-LEK.</p>
     </div>
     <svg class="badge" viewBox="0 0 320 250" role="img" aria-label="Helden-Abzeichen mit Fortschritt">
       <defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ffb700"/></linearGradient></defs>
       <g transform="translate(34 62) rotate(-16)"><rect x="-26" y="-26" width="52" height="52" rx="10" fill="#fff" stroke="#14183a" stroke-width="3"/><circle cx="-12" cy="-12" r="5" fill="#14183a"/><circle cx="0" cy="0" r="5" fill="#14183a"/><circle cx="12" cy="12" r="5" fill="#14183a"/></g>
-      <g transform="translate(284 58)"><circle r="25" fill="#f2b705" stroke="#14183a" stroke-width="3"/><circle r="17" fill="none" stroke="#14183a" stroke-width="2" stroke-dasharray="3 4"/><text y="7" text-anchor="middle" font-family="Lilita One" font-size="20" fill="#14183a">Z</text></g>
+      <g transform="translate(284 56)"><path d="M-26 22L26 22L-26-24Z" fill="#fff" stroke="#14183a" stroke-width="3" stroke-linejoin="round"/><path d="M-26 12h10v10" fill="none" stroke="#e3362d" stroke-width="3"/></g>
       <g transform="translate(276 200)"><circle r="28" fill="#fff" stroke="#14183a" stroke-width="3"/><path d="M0 0L0-25A25 25 0 0 1 25 0Z" fill="#1f45d4"/><path d="M0 0L25 0A25 25 0 0 1 0 25Z" fill="#ffcc1f"/><path d="M0 0L0 25A25 25 0 0 1-25 0Z" fill="#e3362d"/><path d="M0 0L-25 0A25 25 0 0 1 0-25Z" fill="#1f45d4"/><circle r="4" fill="#14183a"/></g>
       <circle cx="160" cy="125" r="96" fill="#1636a8" stroke="#14183a" stroke-width="3"/>
       <circle cx="160" cy="125" r="86" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="14"/>
@@ -116,93 +128,151 @@ footer{max-width:860px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut)
       <path d="M160 62l52 18v38c0 34-22 56-52 68-30-12-52-34-52-68V80z" fill="url(#sh)" stroke="#14183a" stroke-width="3"/>
       <path d="M122 86l38-13v100c-24-11-38-30-38-56z" fill="#fff" opacity=".22"/>
       <text x="160" y="140" text-anchor="middle" font-family="Lilita One" font-size="58" fill="#e3362d" stroke="#14183a" stroke-width="2">N</text>
-      <text id="cnt" x="160" y="172" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="17" fill="#14183a">0 / 12</text>
+      <text id="cnt" x="160" y="172" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="17" fill="#14183a">0</text>
     </svg>
   </div>
-  <nav aria-label="Teile">
-    <a href="#teil-a">Teil A</a><a href="#teil-b">Teil B</a><a href="#teil-c">Teil C</a><a href="#probe">Probe-LEK</a>
+  <nav aria-label="Missionen">
+    <a href="#m1">1 Begriffe</a><a href="#m2">2 Laplace</a><a href="#m3">3 Baum</a><a href="#m4">4 Dreiecke</a><a href="#m5">5 Fläche</a><a href="#m6">6 Pythagoras</a><a href="#probe">Probe-LEK</a>
   </nav>
 </header>
 
 <main>
-<section id="teil-a">
-  <h2>Teil A: Zufallsexperimente und Mengen</h2>
-  <p class="lead">Mengen schreibst du mit Semikolon, zum Beispiel 3; 7; 9. Lange Reihen gehen auch so: 1-12.</p>
-  <div class="merke"><strong>Merke</strong><br>Ein Zufallsexperiment hat mindestens zwei mögliche Ergebnisse, und man kann nicht vorhersagen, welches eintritt. Die Ergebnismenge Ω enthält alle Ergebnisse. Ein Ereignis ist ein Teil davon.</div>
+<!-- ================= MISSION 1 ================= -->
+<section id="m1">
+  <span class="plan">Plan, Punkt 1</span>
+  <h2>Mission 1: Fachbegriffe</h2>
+  <p class="lead">Ich kann die Fachbegriffe rund um die Wahrscheinlichkeit anwenden: Zufallsexperiment, Ergebnismenge, Ergebnis, Ereignis, unmögliches und sicheres Ereignis, Laplace-Experiment.</p>
+  <div class="merke"><strong>Merke</strong><br>
+    <b>Zufallsexperiment:</b> mindestens zwei Ergebnisse möglich, man kann nicht vorhersagen, welches kommt.<br>
+    <b>Ergebnis:</b> ein einzelner Ausgang (z. B. „eine 3 fällt“). <b>Ergebnismenge Ω:</b> alle Ergebnisse zusammen.<br>
+    <b>Ereignis:</b> eine Menge von Ergebnissen (z. B. „gerade Zahl“ = {2; 4; 6}).<br>
+    <b>Unmögliches Ereignis:</b> passiert nie, P = 0. <b>Sicheres Ereignis:</b> passiert immer, P = 1.<br>
+    <b>Laplace-Experiment:</b> alle Ergebnisse sind gleich wahrscheinlich.</div>
 
-  <article class="task" data-task="A1"><header><h3>A1 · Zufall oder nicht?</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
+  <article class="task" data-task="A1"><header><h3>Zufall oder nicht?</h3><span class="star"></span></header>
     <p>Ist das ein Zufallsexperiment? Begründe jede Antwort laut oder im Heft, in der LEK gibt es dafür Punkte.</p>
     <ol class="q">
-      <li>Ein normaler Spielwürfel wird geworfen.<div class="ch" data-q="A1-1"><button data-v="0">Ja</button><button data-v="1">Nein</button></div></li>
-      <li>Eine Münze mit zwei Kopf-Seiten wird geworfen.<div class="ch" data-q="A1-2"><button data-v="0">Ja</button><button data-v="1">Nein</button></div></li>
-      <li>Aus einem Hut mit allen Namen der 8A wird ein Zettel gezogen.<div class="ch" data-q="A1-3"><button data-v="0">Ja</button><button data-v="1">Nein</button></div></li>
-      <li>Ein Ball wird im 2. Stock aus dem Fenster losgelassen. Fällt er nach unten?<div class="ch" data-q="A1-4"><button data-v="0">Ja</button><button data-v="1">Nein</button></div></li>
-      <li>Aus einer Tüte mit nur roten Gummibärchen wird eins gezogen.<div class="ch" data-q="A1-5"><button data-v="0">Ja</button><button data-v="1">Nein</button></div></li>
+      <li>Ein normaler Spielwürfel wird geworfen.<div class="ch" data-q="A1-1" data-o="Ja|Nein"></div></li>
+      <li>Eine Münze mit zwei Kopf-Seiten wird geworfen.<div class="ch" data-q="A1-2" data-o="Ja|Nein"></div></li>
+      <li>Aus einem Hut mit allen Namen der 8A wird ein Zettel gezogen.<div class="ch" data-q="A1-3" data-o="Ja|Nein"></div></li>
+      <li>Ein Ball wird im 2. Stock aus dem Fenster losgelassen. Fällt er nach unten?<div class="ch" data-q="A1-4" data-o="Ja|Nein"></div></li>
+      <li>Aus einer Tüte mit nur roten Gummibärchen wird eins gezogen.<div class="ch" data-q="A1-5" data-o="Ja|Nein"></div></li>
     </ol>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 
-  <article class="task" data-task="A2"><header><h3>A2 · Ergebnismenge Ω</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
+  <article class="task" data-task="BG"><header><h3>Welcher Fachbegriff passt?</h3><span class="star"></span></header>
+    <p>Ein Würfel wird geworfen. Ordne jedem Beispiel den richtigen Begriff zu.</p>
     <ol class="q">
-      <li><label class="f">Ein Würfel wird einmal geworfen. Ω = <input class="ans wide" data-k="s" data-q="A2-1" id="A2-1" autocomplete="off"></label></li>
-      <li><label class="f">Eine Münze wird einmal geworfen (K, Z). Ω = <input class="ans wide" data-k="s" data-q="A2-2" id="A2-2" autocomplete="off"></label></li>
-      <li><label class="f">Ein Glücksrad mit Rot, Blau und Gelb wird gedreht. Ω = <input class="ans wide" data-k="s" data-q="A2-3" id="A2-3" autocomplete="off"></label></li>
-      <li><label class="f">Eine Münze wird zweimal geworfen. Ω = <input class="ans wide" data-k="s" data-q="A2-4" id="A2-4" autocomplete="off"></label></li>
+      <li>„Es fällt eine 3.“<div class="ch" data-q="BG-1" data-o="Ergebnis|Ereignis|Ergebnismenge|unmögliches Ereignis|sicheres Ereignis"></div></li>
+      <li>„Es fällt eine gerade Zahl.“<div class="ch" data-q="BG-2" data-o="Ergebnis|Ereignis|Ergebnismenge|unmögliches Ereignis|sicheres Ereignis"></div></li>
+      <li>„Es fällt eine 7.“<div class="ch" data-q="BG-3" data-o="Ergebnis|Ereignis|Ergebnismenge|unmögliches Ereignis|sicheres Ereignis"></div></li>
+      <li>„Es fällt eine Zahl von 1 bis 6.“<div class="ch" data-q="BG-4" data-o="Ergebnis|Ereignis|Ergebnismenge|unmögliches Ereignis|sicheres Ereignis"></div></li>
+      <li>{1; 2; 3; 4; 5; 6}<div class="ch" data-q="BG-5" data-o="Ergebnis|Ereignis|Ergebnismenge|unmögliches Ereignis|sicheres Ereignis"></div></li>
     </ol>
-    <p class="tip">Bei zwei Würfen schreibst du ein Ergebnis als zwei Buchstaben, zum Beispiel ZK.</p>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 
-  <article class="task" data-task="A3"><header><h3>A3 · Ereignisse als Menge</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
-    <p>In einer Lostrommel liegen 20 Kugeln mit den Nummern 1 bis 20. Eine Kugel wird gezogen.</p>
+  <article class="task" data-task="A2"><header><h3>Ergebnismenge Ω</h3><span class="star"></span></header>
+    <p class="tip">Schreibe mit Semikolon, zum Beispiel 3; 7; 9. Lange Reihen gehen auch so: 1-12. Bei zwei Würfen schreibst du zwei Buchstaben, zum Beispiel ZK.</p>
     <ol class="q">
-      <li><label class="f">Ω = <input class="ans wide" data-k="s" data-q="A3-om" id="A3-om" autocomplete="off"></label></li>
-      <li><label class="f">A: „Die Nummer ist eine Primzahl.“ A = <input class="ans wide" data-k="s" data-q="A3-a" id="A3-a" autocomplete="off"></label></li>
-      <li><label class="f">B: „Die Nummer ist durch 3 teilbar und größer als 10.“ B = <input class="ans wide" data-k="s" data-q="A3-b" id="A3-b" autocomplete="off"></label></li>
-      <li><label class="f">C: „Die Nummer ist ein Vielfaches von 5 oder kleiner als 3.“ C = <input class="ans wide" data-k="s" data-q="A3-c" id="A3-c" autocomplete="off"></label></li>
-      <li>Gib die Wahrscheinlichkeiten als gekürzten Bruch an.
-        <div class="row"><label class="f">P(A) = <input class="ans" data-k="n" data-red="1" data-q="A3-pa" id="A3-pa" autocomplete="off"></label><label class="f">P(B) = <input class="ans" data-k="n" data-red="1" data-q="A3-pb" id="A3-pb" autocomplete="off"></label><label class="f">P(C) = <input class="ans" data-k="n" data-red="1" data-q="A3-pc" id="A3-pc" autocomplete="off"></label></div></li>
+      <li><label class="f">Ein Würfel wird einmal geworfen. Ω = <input class="ans wide" data-k="s" data-q="A2-1"></label></li>
+      <li><label class="f">Eine Münze wird einmal geworfen (K, Z). Ω = <input class="ans wide" data-k="s" data-q="A2-2"></label></li>
+      <li><label class="f">Ein Glücksrad mit Rot, Blau und Gelb wird gedreht. Ω = <input class="ans wide" data-k="s" data-q="A2-3"></label></li>
+      <li><label class="f">Eine Münze wird zweimal geworfen. Ω = <input class="ans wide" data-k="s" data-q="A2-4"></label></li>
     </ol>
-    <p class="tip">Bei „und“ müssen beide Bedingungen stimmen, bei „oder“ reicht eine. Die 1 ist keine Primzahl.</p>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="LP"><header><h3>Laplace-Experiment oder nicht?</h3><span class="star"></span></header>
+    <p>Sind alle Ergebnisse gleich wahrscheinlich? In der LEK kann kommen: „Nenne ein Zufallsexperiment, das kein Laplace-Experiment ist.“</p>
+    <ol class="q">
+      <li>Ein fairer Würfel wird geworfen.<div class="ch" data-q="LP-1" data-o="Laplace|kein Laplace"></div></li>
+      <li>Eine Reißzwecke wird geworfen: Landet sie auf dem Kopf oder auf der Seite?<div class="ch" data-q="LP-2" data-o="Laplace|kein Laplace"></div></li>
+      <li>Ein Glücksrad mit einem großen roten und zwei kleinen blauen Feldern wird gedreht.<div class="ch" data-q="LP-3" data-o="Laplace|kein Laplace"></div></li>
+      <li>Eine Münze wird geworfen.<div class="ch" data-q="LP-4" data-o="Laplace|kein Laplace"></div></li>
+      <li>Aus einer Urne mit 3 roten und 1 blauen Kugel wird gezogen. Man notiert die Farbe.<div class="ch" data-q="LP-5" data-o="Laplace|kein Laplace"></div></li>
+    </ol>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 </section>
 
-<section id="teil-b">
-  <h2>Teil B: Laplace, Gegenereignis, Urnen</h2>
-  <p class="lead">Brüche schreibst du mit Schrägstrich: 3/4. Prozent mit oder ohne %-Zeichen.</p>
+<!-- ================= MISSION 2 ================= -->
+<section id="m2">
+  <span class="plan">Plan, Punkt 2</span>
+  <h2>Mission 2: Laplace-Regel</h2>
+  <p class="lead">Ich kann die Wahrscheinlichkeit mithilfe der Laplace-Regel berechnen. Brüche schreibst du mit Schrägstrich: 3/4.</p>
   <div class="merke"><strong>Merke</strong><br>P(A) = Anzahl der günstigen Ergebnisse ÷ Anzahl aller Ergebnisse.<br>Gegenereignis: P(nicht A) = 1 − P(A).</div>
 
-  <article class="task" data-task="B1"><header><h3>B1 · Laplace-Wahrscheinlichkeiten</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
-    <p>Gib als gekürzten Bruch und in Prozent an.</p>
-    <ol class="q">
-      <li>Würfel: „Die Augenzahl ist gerade.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-1f" id="B1-1f" autocomplete="off"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-1p" id="B1-1p" autocomplete="off"></label></div></li>
-      <li>Würfel: „Die Augenzahl ist eine Primzahl.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-2f" id="B1-2f" autocomplete="off"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-2p" id="B1-2p" autocomplete="off"></label></div></li>
-      <li>Würfel: „Die Augenzahl ist größer als 6.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-3f" id="B1-3f" autocomplete="off"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-3p" id="B1-3p" autocomplete="off"></label></div></li>
-      <li>Würfel: „Die Augenzahl ist höchstens 6.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-4f" id="B1-4f" autocomplete="off"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-4p" id="B1-4p" autocomplete="off"></label></div></li>
-      <li>Lostrommel mit 50 Losen: 8 Gewinne, 12 Trostpreise, 30 Nieten. „Man zieht einen Gewinn.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-5f" id="B1-5f" autocomplete="off"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-5p" id="B1-5p" autocomplete="off"></label></div></li>
-      <li>Gleiche Lostrommel: „Man zieht keine Niete.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-6f" id="B1-6f" autocomplete="off"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-6p" id="B1-6p" autocomplete="off"></label></div></li>
+  <article class="task" data-task="W20"><header><h3>Der 20-seitige Würfel</h3><span class="star"></span></header>
+    <p>Peter und Paul spielen mit einem 20-seitigen Würfel (Zahlen 1 bis 20). Schreibe zuerst die passenden Ergebnisse auf, dann die Wahrscheinlichkeit als Bruch.</p>
+    <ol class="q" type="a">
+      <li>Es fällt eine gerade Zahl.<div class="row"><label class="f">Ergebnisse <input class="ans wide" data-k="s" data-q="W20-as"></label><label class="f">P = <input class="ans" data-k="n" data-q="W20-ap"></label></div></li>
+      <li>Es fällt eine Zahl, die durch 6 teilbar ist.<div class="row"><label class="f">Ergebnisse <input class="ans wide" data-k="s" data-q="W20-bs"></label><label class="f">P = <input class="ans" data-k="n" data-q="W20-bp"></label></div></li>
+      <li>Es fällt eine Zahl, die durch 7 teilbar ist.<div class="row"><label class="f">Ergebnisse <input class="ans wide" data-k="s" data-q="W20-cs"></label><label class="f">P = <input class="ans" data-k="n" data-q="W20-cp"></label></div></li>
+      <li>Es fällt eine Quadratzahl.<div class="row"><label class="f">Ergebnisse <input class="ans wide" data-k="s" data-q="W20-ds"></label><label class="f">P = <input class="ans" data-k="n" data-q="W20-dp"></label></div></li>
+      <li>Es fällt eine Zahl, die durch 5 oder durch 8 teilbar ist.<div class="row"><label class="f">Ergebnisse <input class="ans wide" data-k="s" data-q="W20-es"></label><label class="f">P = <input class="ans" data-k="n" data-q="W20-ep"></label></div></li>
+      <li>Es fällt eine Primzahl.<div class="row"><label class="f">Ergebnisse <input class="ans wide" data-k="s" data-q="W20-fs"></label><label class="f">P = <input class="ans" data-k="n" data-q="W20-fp"></label></div></li>
     </ol>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 
-  <article class="task" data-task="B2"><header><h3>B2 · Das Gegenereignis</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
+  <article class="task" data-task="MU"><header><h3>Murmeln im Beutel</h3><span class="star"></span></header>
+    <p>Im Beutel liegen 4 rote, 3 gelbe, 3 lila und 2 blaue Murmeln. Eine wird gezogen. Gib die Wahrscheinlichkeit als gekürzten Bruch an.</p>
+    <p class="mb" aria-hidden="true"><i style="background:#e3362d"></i><i style="background:#e3362d"></i><i style="background:#e3362d"></i><i style="background:#e3362d"></i><i style="background:#ffcc1f"></i><i style="background:#ffcc1f"></i><i style="background:#ffcc1f"></i><i style="background:#8a3fc7"></i><i style="background:#8a3fc7"></i><i style="background:#8a3fc7"></i><i style="background:#1f45d4"></i><i style="background:#1f45d4"></i></p>
+    <ol class="q" type="a">
+      <li><label class="f">Es wird eine blaue Murmel gezogen. P = <input class="ans" data-k="n" data-red="1" data-q="MU-a"></label></li>
+      <li><label class="f">Es wird eine gelbe Murmel gezogen. P = <input class="ans" data-k="n" data-red="1" data-q="MU-b"></label></li>
+      <li><label class="f">Es wird eine lila oder eine rote Murmel gezogen. P = <input class="ans" data-k="n" data-red="1" data-q="MU-c"></label></li>
+      <li><label class="f">Es wird keine lila Murmel gezogen. P = <input class="ans" data-k="n" data-red="1" data-q="MU-d"></label></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="A3"><header><h3>Ereignisse als Menge</h3><span class="star"></span></header>
+    <p>In einer Lostrommel liegen 20 Kugeln mit den Nummern 1 bis 20. Eine Kugel wird gezogen.</p>
+    <ol class="q">
+      <li><label class="f">Ω = <input class="ans wide" data-k="s" data-q="A3-om"></label></li>
+      <li><label class="f">A: „Die Nummer ist eine Primzahl.“ A = <input class="ans wide" data-k="s" data-q="A3-a"></label></li>
+      <li><label class="f">B: „Die Nummer ist durch 3 teilbar und größer als 10.“ B = <input class="ans wide" data-k="s" data-q="A3-b"></label></li>
+      <li><label class="f">C: „Die Nummer ist ein Vielfaches von 5 oder kleiner als 3.“ C = <input class="ans wide" data-k="s" data-q="A3-c"></label></li>
+      <li>Gib die Wahrscheinlichkeiten als gekürzten Bruch an.
+        <div class="row"><label class="f">P(A) = <input class="ans" data-k="n" data-red="1" data-q="A3-pa"></label><label class="f">P(B) = <input class="ans" data-k="n" data-red="1" data-q="A3-pb"></label><label class="f">P(C) = <input class="ans" data-k="n" data-red="1" data-q="A3-pc"></label></div></li>
+    </ol>
+    <p class="tip">Bei „und“ müssen beide Bedingungen stimmen, bei „oder“ reicht eine. Die 1 ist keine Primzahl.</p>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="B1"><header><h3>Bruch und Prozent</h3><span class="star"></span></header>
+    <p>Gib als gekürzten Bruch und in Prozent an.</p>
+    <ol class="q">
+      <li>Würfel: „Die Augenzahl ist gerade.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-1f"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-1p"></label></div></li>
+      <li>Würfel: „Die Augenzahl ist eine Primzahl.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-2f"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-2p"></label></div></li>
+      <li>Würfel: „Die Augenzahl ist größer als 6.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-3f"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-3p"></label></div></li>
+      <li>Würfel: „Die Augenzahl ist höchstens 6.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-4f"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-4p"></label></div></li>
+      <li>Lostrommel mit 50 Losen: 8 Gewinne, 12 Trostpreise, 30 Nieten. „Man zieht einen Gewinn.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-5f"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-5p"></label></div></li>
+      <li>Gleiche Lostrommel: „Man zieht keine Niete.“<div class="row"><label class="f">Bruch <input class="ans" data-k="n" data-red="1" data-q="B1-6f"></label><label class="f">Prozent <input class="ans" data-k="p" data-q="B1-6p"></label></div></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="B2"><header><h3>Das Gegenereignis</h3><span class="star"></span></header>
     <p>Wähle das richtige Gegenereignis und berechne seine Wahrscheinlichkeit.</p>
     <ol class="q">
       <li>Würfel, A: „Die Augenzahl ist größer als 4.“
-        <div class="ch col" data-q="B2-1c"><button data-v="0">Die Augenzahl ist kleiner als 4.</button><button data-v="1">Die Augenzahl ist höchstens 4.</button><button data-v="2">Die Augenzahl ist größer als 5.</button></div>
-        <div class="row"><label class="f">P(Gegenereignis) = <input class="ans" data-k="n" data-q="B2-1p" id="B2-1p" autocomplete="off"></label></div></li>
+        <div class="ch col" data-q="B2-1c" data-o="Die Augenzahl ist kleiner als 4.|Die Augenzahl ist höchstens 4.|Die Augenzahl ist größer als 5."></div>
+        <div class="row"><label class="f">P(Gegenereignis) = <input class="ans" data-k="n" data-q="B2-1p"></label></div></li>
       <li>Urne mit 3 roten, 5 blauen und 2 gelben Kugeln, B: „Die Kugel ist rot.“
-        <div class="ch col" data-q="B2-2c"><button data-v="0">Die Kugel ist blau.</button><button data-v="1">Die Kugel ist nicht rot.</button><button data-v="2">Die Kugel ist gelb.</button></div>
-        <div class="row"><label class="f">P(Gegenereignis) = <input class="ans" data-k="n" data-q="B2-2p" id="B2-2p" autocomplete="off"></label></div></li>
+        <div class="ch col" data-q="B2-2c" data-o="Die Kugel ist blau.|Die Kugel ist nicht rot.|Die Kugel ist gelb."></div>
+        <div class="row"><label class="f">P(Gegenereignis) = <input class="ans" data-k="n" data-q="B2-2p"></label></div></li>
       <li>Zwei Münzen werden geworfen, C: „Mindestens einmal Zahl.“
-        <div class="ch col" data-q="B2-3c"><button data-v="0">Genau einmal Zahl.</button><button data-v="1">Zweimal Zahl.</button><button data-v="2">Keinmal Zahl, also zweimal Kopf.</button></div>
-        <div class="row"><label class="f">P(Gegenereignis) = <input class="ans" data-k="n" data-q="B2-3p" id="B2-3p" autocomplete="off"></label></div></li>
+        <div class="ch col" data-q="B2-3c" data-o="Genau einmal Zahl.|Zweimal Zahl.|Keinmal Zahl, also zweimal Kopf."></div>
+        <div class="row"><label class="f">P(Gegenereignis) = <input class="ans" data-k="n" data-q="B2-3p"></label></div></li>
     </ol>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 
-  <article class="task" data-task="B3"><header><h3>B3 · Fülle die Schale</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
+  <article class="task" data-task="B3"><header><h3>Fülle die Schale</h3><span class="star"></span></header>
     <p>Lege so viele blaue und gelbe Kugeln in die Schale, dass P(„blau“) stimmt.</p>
     <p class="tip">Trick: Mach erst einen Bruch daraus, zum Beispiel 0,6 = 6/10 = 3/5. Zähler = blaue Kugeln, Nenner = alle Kugeln.</p>
     <div class="urns">
@@ -213,122 +283,317 @@ footer{max-width:860px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut)
       <div class="urnbox" data-q="B3-5"><h4>P(blau) = 0</h4></div>
       <div class="urnbox" data-q="B3-6"><h4>P(blau) = 1</h4></div>
     </div>
-    <p style="margin-top:16px">In einer Schale liegen schon 4 blaue Kugeln. Wie viele gelbe musst du dazulegen, damit P(„blau“) = 1/3 ist?</p>
-    <div class="row"><label class="f">Gelbe Kugeln: <input class="ans" data-k="n" data-q="B3-7" id="B3-7" inputmode="numeric" autocomplete="off"></label></div>
+    <ol class="q" start="7"><li><label class="f">In einer Schale liegen schon 4 blaue Kugeln. Wie viele gelbe musst du dazulegen, damit P(„blau“) = 1/3 ist? <input class="ans" data-k="n" data-q="B3-7" inputmode="numeric"></label></li></ol>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 
-  <article class="task" data-task="B4"><header><h3>B4 · Hat der Würfel ein Gedächtnis?</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
+  <article class="task" data-task="B4"><header><h3>Hat der Würfel ein Gedächtnis?</h3><span class="star"></span></header>
     <p>Tim würfelt fünfmal hintereinander und bekommt keine 6. Was stimmt für den sechsten Wurf?</p>
-    <div class="ch col" data-q="B4"><button data-v="0">Jetzt ist eine 6 wahrscheinlicher, sie ist „schon lange dran“.</button><button data-v="1">Jetzt ist eine 6 unwahrscheinlicher, sie „kommt heute nicht“.</button><button data-v="2">Die Wahrscheinlichkeit für eine 6 ist wie immer 1/6.</button></div>
+    <div class="ch col" data-q="B4" data-o="Jetzt ist eine 6 wahrscheinlicher, sie ist „schon lange dran“.|Jetzt ist eine 6 unwahrscheinlicher, sie „kommt heute nicht“.|Die Wahrscheinlichkeit für eine 6 ist wie immer 1/6."></div>
     <p class="tip">In der LEK musst du deine Wahl in einem Satz begründen.</p>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 
-  <article class="task" data-task="B5" data-net="1"><header><h3>B5 · Würfel selbst gestalten</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
-    <p>Wähle ein Werkzeug und tippe auf die Flächen des Würfelnetzes. Es soll gelten: P(„1“) = 1/2, P(„2“) = 1/3, P(„3“) = 1/6, P(„rot“) = 1/3 und P(„1“ oder „rot“) = 2/3.</p>
+  <article class="task" data-task="B5" data-net="1"><header><h3>Würfel selbst gestalten</h3><span class="star"></span></header>
+    <p>Das Netz eines fairen Würfels ist gegeben. Wähle ein Werkzeug und tippe auf die Flächen. Es soll gelten: P(„1“) = 1/2, P(„2“) = 1/3, P(„3“) = 1/6, P(„rot“) = 1/3 und P(„1“ oder „rot“) = 2/3.</p>
     <div class="tools" role="group" aria-label="Werkzeug"><button class="btn sec tool" data-t="1">Zahl 1</button><button class="btn sec tool" data-t="2">Zahl 2</button><button class="btn sec tool" data-t="3">Zahl 3</button><button class="btn sec tool" data-t="r">Rot an/aus</button></div>
     <div class="net" id="net"></div>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 </section>
 
-<section id="teil-c">
-  <h2>Teil C: Baumdiagramme</h2>
-  <p class="lead">Trage an jeden Ast die Wahrscheinlichkeit ein. Rechts neben jedem Pfad steht seine Pfadwahrscheinlichkeit.</p>
-  <div class="merke"><strong>Merke</strong><br>Entlang eines Pfades wird multipliziert. Gehören mehrere Pfade zu einem Ereignis, werden sie addiert. Die Äste an einem Punkt ergeben zusammen 1.</div>
+<!-- ================= MISSION 3 ================= -->
+<section id="m3">
+  <span class="plan">Plan, Punkt 3</span>
+  <h2>Mission 3: Baumdiagramme und Pfadregeln</h2>
+  <p class="lead">Ich kann mehrstufige Zufallsexperimente in Baumdiagrammen darstellen und mit der 1. und 2. Pfadregel berechnen, auch beim Ziehen mit und ohne Zurücklegen.</p>
+  <div class="merke"><strong>Merke</strong><br>
+    <b>1. Pfadregel (Produktregel):</b> Entlang eines Pfades wird multipliziert.<br>
+    <b>2. Pfadregel (Summenregel):</b> Gehören mehrere Pfade zu einem Ereignis, werden sie addiert.<br>
+    <b>Mit Zurücklegen:</b> Die Äste bleiben beim zweiten Zug gleich. <b>Ohne Zurücklegen:</b> Eine Kugel weniger, die Brüche ändern sich.<br>
+    Die Äste an einem Punkt ergeben zusammen immer 1.</div>
 
-  <article class="task" data-task="C1"><header><h3>C1 · Glücksrad zweimal drehen</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
-    <p>Ein Glücksrad hat 4 gleich große Felder: 2 blaue (b), 1 rotes (r) und 1 gelbes (g). Es wird zweimal gedreht.</p>
-    <div class="tree" data-t="C1"></div>
-    <ol class="q">
-      <li><label class="f">P(b; b) als gekürzter Bruch = <input class="ans" data-k="n" data-red="1" data-q="C1-q1" id="C1-q1" autocomplete="off"></label></li>
-      <li><label class="f">P(zweimal die gleiche Farbe) = <input class="ans" data-k="n" data-red="1" data-q="C1-q2" id="C1-q2" autocomplete="off"></label></li>
-      <li><label class="f">P(mindestens einmal rot) = <input class="ans" data-k="n" data-red="1" data-q="C1-q3" id="C1-q3" autocomplete="off"></label><span class="tip">Tipp: Gegenereignis „keinmal rot“.</span></li>
+  <article class="task" data-task="GR"><header><h3>Glücksrad mit Zahlen</h3><span class="star"></span></header>
+    <p>Ein Glücksrad hat 4 gleich große Felder mit den Zahlen 1, 2, 2 und 3. Es wird zweimal gedreht. Trage die Äste ein und rechts die Wahrscheinlichkeit jedes Ergebnisses.</p>
+    <div class="tree" data-t="GR"></div>
+    <p><b>Summe nach zweimal Drehen</b>: Vervollständige die Tabelle.</p>
+    <div class="row"><label class="f">P(Summe 2) = <input class="ans" data-k="n" data-q="GR-s2"></label><label class="f">P(3) = <input class="ans" data-k="n" data-q="GR-s3"></label><label class="f">P(4) = <input class="ans" data-k="n" data-q="GR-s4"></label><label class="f">P(5) = <input class="ans" data-k="n" data-q="GR-s5"></label><label class="f">P(6) = <input class="ans" data-k="n" data-q="GR-s6"></label></div>
+    <ol class="q" type="a" start="3">
+      <li><label class="f">Berechne P(„Die Summe ist größer als 4“) = <input class="ans" data-k="n" data-red="1" data-q="GR-c"></label></li>
+      <li>Welches Ereignis tritt mit der Wahrscheinlichkeit 0 ein?<div class="ch col" data-q="GR-d" data-o="Die Summe ist 2.|Die Summe ist 7.|Die Summe ist kleiner als 7."></div></li>
     </ol>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 
-  <article class="task" data-task="C2"><header><h3>C2 · Ziehen ohne Zurücklegen</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
+  <article class="task" data-task="C1"><header><h3>Farbiges Glücksrad (mit Zurücklegen)</h3><span class="star"></span></header>
+    <p>Ein Glücksrad hat 4 gleich große Felder: 2 blaue (b), 1 rotes (r) und 1 gelbes (g). Es wird zweimal gedreht.</p>
+    <div class="tree" data-t="C1"></div>
+    <ol class="q">
+      <li><label class="f">P(b; b) als gekürzter Bruch = <input class="ans" data-k="n" data-red="1" data-q="C1-q1"></label></li>
+      <li><label class="f">P(zweimal die gleiche Farbe) = <input class="ans" data-k="n" data-red="1" data-q="C1-q2"></label></li>
+      <li><label class="f">P(mindestens einmal rot) = <input class="ans" data-k="n" data-red="1" data-q="C1-q3"></label><span class="tip">Tipp: Gegenereignis „keinmal rot“.</span></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="C2"><header><h3>Ziehen ohne Zurücklegen</h3><span class="star"></span></header>
     <p>In einem Beutel sind 3 rote (r) und 2 grüne (g) Kugeln. Zwei Kugeln werden nacheinander gezogen, die erste wird nicht zurückgelegt.</p>
     <p class="tip">Achtung: Beim zweiten Zug liegen nur noch 4 Kugeln im Beutel.</p>
     <div class="tree" data-t="C2"></div>
     <ol class="q">
-      <li><label class="f">P(r; r) = <input class="ans" data-k="n" data-red="1" data-q="C2-q1" id="C2-q1" autocomplete="off"></label></li>
-      <li><label class="f">P(zwei verschiedene Farben) = <input class="ans" data-k="n" data-red="1" data-q="C2-q2" id="C2-q2" autocomplete="off"></label></li>
+      <li><label class="f">P(r; r) = <input class="ans" data-k="n" data-red="1" data-q="C2-q1"></label></li>
+      <li><label class="f">P(zwei verschiedene Farben) = <input class="ans" data-k="n" data-red="1" data-q="C2-q2"></label></li>
     </ol>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 
-  <article class="task" data-task="C3"><header><h3>C3 · Elfmeter</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
+  <article class="task" data-task="C3"><header><h3>Lena schießt zweimal</h3><span class="star"></span></header>
     <p>Lena trifft beim Elfmeter mit 80 % Wahrscheinlichkeit. Sie schießt zweimal. T = Treffer, N = kein Tor. Hier darfst du Dezimalzahlen wie 0,8 benutzen.</p>
     <div class="tree" data-t="C3"></div>
     <ol class="q">
-      <li><label class="f">P(zweimal Treffer) = <input class="ans" data-k="n" data-q="C3-q1" id="C3-q1" autocomplete="off"></label></li>
-      <li><label class="f">P(genau ein Treffer) = <input class="ans" data-k="n" data-q="C3-q2" id="C3-q2" autocomplete="off"></label></li>
-      <li><label class="f">P(höchstens ein Treffer) = <input class="ans" data-k="n" data-q="C3-q3" id="C3-q3" autocomplete="off"></label></li>
+      <li><label class="f">P(zweimal Treffer) = <input class="ans" data-k="n" data-q="C3-q1"></label></li>
+      <li><label class="f">P(genau ein Treffer) = <input class="ans" data-k="n" data-q="C3-q2"></label></li>
+      <li><label class="f">P(höchstens ein Treffer) = <input class="ans" data-k="n" data-q="C3-q3"></label></li>
     </ol>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 
-  <article class="task" data-task="C4"><header><h3>C4 · Münze und Würfel</h3><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></header>
-    <p>Eine Münze und ein Würfel werden gleichzeitig geworfen.</p>
+  <article class="task" data-task="MI"><header><h3>Micha schießt dreimal</h3><span class="star"></span></header>
+    <p>Micha schießt dreimal hintereinander. Seine Konzentration lässt nach: Er trifft beim 1. Schuss mit 90 %, beim 2. mit 75 % und beim 3. mit 70 %. Zeichne das Baumdiagramm mit drei Stufen in dein Heft.</p>
+    <ol class="q" type="a">
+      <li>Wahrscheinlichkeit für „kein Tor“ (N) bei jedem Schuss:
+        <div class="row"><label class="f">1. Schuss <input class="ans" data-k="n" data-q="MI-n1"></label><label class="f">2. Schuss <input class="ans" data-k="n" data-q="MI-n2"></label><label class="f">3. Schuss <input class="ans" data-k="n" data-q="MI-n3"></label></div></li>
+      <li><label class="f">Mit welcher Wahrscheinlichkeit trifft Micha dreimal hintereinander? <input class="ans" data-k="n" data-q="MI-b"></label></li>
+      <li>Wähle alle Pfade, die zum Ereignis E₁ gehören. E₁: „Micha schießt höchstens ein Tor.“<div class="ch ms" data-q="MI-c" data-o="TTT|TTN|TNT|TNN|NTT|NTN|NNT|NNN"></div></li>
+      <li><label class="f">Berechne P(E₁) = <input class="ans" data-k="n" data-q="MI-d"></label></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="C4"><header><h3>Münze und Würfel</h3><span class="star"></span></header>
+    <p>Eine 50-Cent-Münze und ein Würfel fallen gleichzeitig zu Boden.</p>
     <ol class="q">
-      <li><label class="f">Wie viele Ergebnisse gibt es? <input class="ans" data-k="n" data-q="C4-q1" id="C4-q1" inputmode="numeric" autocomplete="off"></label></li>
-      <li><label class="f">P(Kopf und Augenzahl größer als 4) = <input class="ans" data-k="n" data-red="1" data-q="C4-q2" id="C4-q2" autocomplete="off"></label></li>
-      <li><label class="f">P(Zahl und Augenzahl kleiner oder gleich 3) = <input class="ans" data-k="n" data-red="1" data-q="C4-q3" id="C4-q3" autocomplete="off"></label></li>
+      <li><label class="f">Wie viele Ergebnisse gibt es? <input class="ans" data-k="n" data-q="C4-q1" inputmode="numeric"></label></li>
+      <li><label class="f">P(„Kopf und eine Augenzahl größer als 4“) = <input class="ans" data-k="n" data-red="1" data-q="C4-q2"></label></li>
+      <li><label class="f">P(„Zahl und eine Augenzahl kleiner oder gleich 3“) = <input class="ans" data-k="n" data-red="1" data-q="C4-q3"></label></li>
     </ol>
     <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
   </article>
 </section>
 
+<!-- ================= MISSION 4 ================= -->
+<section id="m4">
+  <span class="plan">Plan, Punkt 4</span>
+  <h2>Mission 4: Dreiecke sortieren und prüfen</h2>
+  <p class="lead">Ich kann Dreiecke nach Winkeln und Seitenlängen sortieren und begründen, ob Dreiecke mit vorgegebenen Größen existieren: Dreiecksungleichung, Innenwinkelsumme, Seiten-Winkel-Beziehung, Basiswinkelsatz.</p>
+  <div class="merke"><strong>Merke</strong><br>
+    <b>Nach Winkeln:</b> spitzwinklig (alle Winkel unter 90°), rechtwinklig (ein Winkel genau 90°), stumpfwinklig (ein Winkel über 90°).<br>
+    <b>Nach Seiten:</b> gleichseitig (alle 3 gleich), gleichschenklig (2 gleich), unregelmäßig (keine gleich).<br>
+    <b>Innenwinkelsumme:</b> α + β + γ = 180°.<br>
+    <b>Dreiecksungleichung:</b> Zwei Seiten zusammen sind immer länger als die dritte.<br>
+    <b>Seiten-Winkel-Beziehung:</b> Der längsten Seite liegt der größte Winkel gegenüber (a ↔ α, b ↔ β, c ↔ γ).<br>
+    <b>Basiswinkelsatz:</b> Im gleichschenkligen Dreieck sind die beiden Basiswinkel gleich groß.</div>
+
+  <article class="task" data-task="DA"><header><h3>Dreiecksarten</h3><span class="star"></span></header>
+    <ol class="q">
+      <li>α = 50°, β = 60°, γ = 70°<div class="ch" data-q="DA-1" data-o="spitzwinklig|rechtwinklig|stumpfwinklig"></div></li>
+      <li>α = 30°, β = 60°, γ = 90°<div class="ch" data-q="DA-2" data-o="spitzwinklig|rechtwinklig|stumpfwinklig"></div></li>
+      <li>α = 20°, β = 35°, γ = 125°<div class="ch" data-q="DA-3" data-o="spitzwinklig|rechtwinklig|stumpfwinklig"></div></li>
+      <li>a = 5 cm, b = 5 cm, c = 5 cm<div class="ch" data-q="DA-4" data-o="gleichseitig|gleichschenklig|unregelmäßig"></div></li>
+      <li>a = 4 cm, b = 7 cm, c = 4 cm<div class="ch" data-q="DA-5" data-o="gleichseitig|gleichschenklig|unregelmäßig"></div></li>
+      <li>a = 3 cm, b = 5 cm, c = 6 cm<div class="ch" data-q="DA-6" data-o="gleichseitig|gleichschenklig|unregelmäßig"></div></li>
+      <li>Kann ein Dreieck zwei rechte Winkel haben?<div class="ch" data-q="DA-7" data-o="Ja|Nein"></div></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="DW"><header><h3>Innenwinkelsumme</h3><span class="star"></span></header>
+    <ol class="q">
+      <li><label class="f">α = 45°, β = 65°. γ = <input class="ans" data-k="n" data-q="DW-1"> °</label></li>
+      <li><label class="f">α = 90°, γ = 38°. β = <input class="ans" data-k="n" data-q="DW-2"> °</label></li>
+      <li>Gibt es ein Dreieck mit α = 70°, β = 80°, γ = 40°?<div class="ch" data-q="DW-3" data-o="Ja|Nein"></div></li>
+      <li>Gibt es ein Dreieck mit α = 100°, β = 50°, γ = 30°?<div class="ch" data-q="DW-4" data-o="Ja|Nein"></div></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="DU"><header><h3>Dreiecksungleichung</h3><span class="star"></span></header>
+    <p>Kann man aus diesen drei Seiten ein Dreieck bauen?</p>
+    <ol class="q">
+      <li>3 cm, 4 cm, 8 cm<div class="ch" data-q="DU-1" data-o="Ja|Nein"></div></li>
+      <li>5 cm, 6 cm, 10 cm<div class="ch" data-q="DU-2" data-o="Ja|Nein"></div></li>
+      <li>4 cm, 4 cm, 8 cm<div class="ch" data-q="DU-3" data-o="Ja|Nein"></div></li>
+      <li>7 cm, 7 cm, 7 cm<div class="ch" data-q="DU-4" data-o="Ja|Nein"></div></li>
+      <li><label class="f">Zwei Seiten sind 4 cm und 9 cm lang. Welche ganze Zahl ist die kleinste mögliche Länge der dritten Seite? <input class="ans" data-k="n" data-q="DU-5"> cm</label></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="DS"><header><h3>Seiten-Winkel-Beziehung</h3><span class="star"></span></header>
+    <ol class="q">
+      <li>Ein Dreieck hat a = 5 cm, b = 7 cm, c = 4 cm. Welcher Winkel ist am größten?<div class="ch" data-q="DS-1" data-o="α|β|γ"></div></li>
+      <li>Im gleichen Dreieck: Welcher Winkel ist am kleinsten?<div class="ch" data-q="DS-2" data-o="α|β|γ"></div></li>
+      <li>Ein Dreieck hat α = 40°, β = 60°, γ = 80°. Welche Seite ist am längsten?<div class="ch" data-q="DS-3" data-o="a|b|c"></div></li>
+      <li>Gibt es ein Dreieck mit a = 3 cm, b = 5 cm und α = 100°?<div class="ch" data-q="DS-4" data-o="Ja|Nein"></div></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="DB"><header><h3>Basiswinkelsatz</h3><span class="star"></span></header>
+    <p>Alle Dreiecke hier sind gleichschenklig.</p>
+    <ol class="q">
+      <li><label class="f">Die Basiswinkel sind je 65°. Winkel an der Spitze = <input class="ans" data-k="n" data-q="DB-1"> °</label></li>
+      <li><label class="f">Der Winkel an der Spitze ist 40°. Jeder Basiswinkel = <input class="ans" data-k="n" data-q="DB-2"> °</label></li>
+      <li><label class="f">Das Dreieck ist gleichschenklig und rechtwinklig (90° an der Spitze). Jeder Basiswinkel = <input class="ans" data-k="n" data-q="DB-3"> °</label></li>
+      <li>Gibt es ein gleichschenkliges Dreieck mit zwei Basiswinkeln von je 95°?<div class="ch" data-q="DB-4" data-o="Ja|Nein"></div></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+</section>
+
+<!-- ================= MISSION 5 ================= -->
+<section id="m5">
+  <span class="plan">Plan, Punkt 5</span>
+  <h2>Mission 5: Flächeninhalt von Dreiecken</h2>
+  <p class="lead">Ich kann den Flächeninhalt eines Dreiecks berechnen und mit gegebenem Flächeninhalt die Höhe oder Grundseite berechnen. Kommazahlen schreibst du mit Komma: 13,5.</p>
+  <div class="merke"><strong>Merke</strong><br>A = g · h : 2 (Grundseite mal Höhe, durch 2). Die Höhe steht senkrecht auf der Grundseite.<br>
+    Rückwärts: h = 2 · A : g und g = 2 · A : h.</div>
+
+  <article class="task" data-task="FA1"><header><h3>Flächeninhalt berechnen</h3><span class="star"></span></header>
+    <ol class="q">
+      <li><label class="f">g = 8 cm, h = 5 cm. A = <input class="ans" data-k="n" data-q="FA1-1"> cm²</label></li>
+      <li><label class="f">g = 12 cm, h = 3,5 cm. A = <input class="ans" data-k="n" data-q="FA1-2"> cm²</label></li>
+      <li><label class="f">Rechtwinkliges Dreieck mit den Katheten 6 cm und 4,5 cm. A = <input class="ans" data-k="n" data-q="FA1-3"> cm²</label></li>
+      <li><label class="f">g = 7 cm, h = 7 cm. A = <input class="ans" data-k="n" data-q="FA1-4"> cm²</label></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="FA2"><header><h3>Höhe oder Grundseite gesucht</h3><span class="star"></span></header>
+    <ol class="q">
+      <li><label class="f">A = 24 cm², g = 6 cm. h = <input class="ans" data-k="n" data-q="FA2-1"> cm</label></li>
+      <li><label class="f">A = 18 cm², h = 4 cm. g = <input class="ans" data-k="n" data-q="FA2-2"> cm</label></li>
+      <li><label class="f">A = 35 cm², g = 10 cm. h = <input class="ans" data-k="n" data-q="FA2-3"> cm</label></li>
+      <li><label class="f">A = 15 cm², h = 2,5 cm. g = <input class="ans" data-k="n" data-q="FA2-4"> cm</label></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+</section>
+
+<!-- ================= MISSION 6 ================= -->
+<section id="m6">
+  <span class="plan">Plan, Punkt 6</span>
+  <h2>Mission 6: Satz des Pythagoras</h2>
+  <p class="lead">Ich kann den Satz des Pythagoras zur Berechnung von Seitenlängen nutzen. Der Taschenrechner ist erlaubt.</p>
+  <div class="merke"><strong>Merke</strong><br>Im rechtwinkligen Dreieck mit γ = 90° gilt: <b>a² + b² = c²</b>.<br>
+    a und b sind die <b>Katheten</b> (sie bilden den rechten Winkel). c ist die <b>Hypotenuse</b>: gegenüber vom rechten Winkel und immer die längste Seite.<br>
+    Hypotenuse gesucht: c = √(a² + b²). Kathete gesucht: a = √(c² − b²).<br>
+    Reihenfolge: erst quadrieren, dann addieren oder subtrahieren, ganz zum Schluss die Wurzel.</div>
+
+  <article class="task" data-task="PY1"><header><h3>Die Formel richtig aufstellen</h3><span class="star"></span></header>
+    <ol class="q">
+      <li>Im Dreieck ABC ist γ = 90°. Welche Gleichung stimmt?<div class="ch" data-q="PY1-1" data-o="a² + b² = c²|a² + c² = b²|b² + c² = a²"></div></li>
+      <li>In einem Dreieck mit den Seiten e, f und g liegt der rechte Winkel zwischen f und g. Welche Seite ist die Hypotenuse?<div class="ch" data-q="PY1-2" data-o="e|f|g"></div></li>
+      <li>Im gleichen Dreieck: g² = ?<div class="ch" data-q="PY1-3" data-o="e² − f²|f² − e²|e² + f²"></div></li>
+      <li>Wo liegt die Hypotenuse?<div class="ch col" data-q="PY1-4" data-o="Direkt am rechten Winkel.|Gegenüber vom rechten Winkel.|Sie ist immer die kürzeste Seite."></div></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="PY2"><header><h3>Fehlende Seite berechnen</h3><span class="star"></span></header>
+    <p>Markiere zuerst die Hypotenuse. Runde auf eine Stelle nach dem Komma.</p>
+    <ol class="q">
+      <li><label class="f">Katheten 1,5 cm und 3,6 cm. Hypotenuse c = <input class="ans" data-k="n" data-q="PY2-1"> cm</label></li>
+      <li><label class="f">Hypotenuse 6,5 cm, eine Kathete 2,5 cm. Andere Kathete a = <input class="ans" data-k="n" data-q="PY2-2"> cm</label></li>
+      <li><label class="f">Katheten 2,0 cm und 2,5 cm. Hypotenuse c ≈ <input class="ans" data-k="n" data-q="PY2-3"> cm</label></li>
+      <li><label class="f">Katheten 6 cm und 8 cm. Hypotenuse c = <input class="ans" data-k="n" data-q="PY2-4"> cm</label></li>
+      <li><label class="f">Hypotenuse 13 cm, eine Kathete 5 cm. Andere Kathete = <input class="ans" data-k="n" data-q="PY2-5"> cm</label></li>
+      <li><label class="f">Hypotenuse 10 cm, eine Kathete 7 cm. Andere Kathete ≈ <input class="ans" data-k="n" data-q="PY2-6"> cm</label></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="PY3"><header><h3>Wo ist der rechte Winkel?</h3><span class="star"></span></header>
+    <p>Jedes Dreieck ABC ist rechtwinklig. Finde die Hypotenuse und den rechten Winkel. Tipp: Die längste Seite ist die Hypotenuse.</p>
+    <ol class="q">
+      <li>a = 10 cm, b = 6 cm, c = 8 cm<div class="row"><span>Hypotenuse:</span><div class="ch" data-q="PY3-1h" data-o="a|b|c"></div><span>rechter Winkel:</span><div class="ch" data-q="PY3-1w" data-o="α|β|γ"></div></div></li>
+      <li>a = 10 cm, b = 24 cm, c = 26 cm<div class="row"><span>Hypotenuse:</span><div class="ch" data-q="PY3-2h" data-o="a|b|c"></div><span>rechter Winkel:</span><div class="ch" data-q="PY3-2w" data-o="α|β|γ"></div></div></li>
+      <li>a = 1,4 cm, b = 5,0 cm, c = 4,8 cm<div class="row"><span>Hypotenuse:</span><div class="ch" data-q="PY3-3h" data-o="a|b|c"></div><span>rechter Winkel:</span><div class="ch" data-q="PY3-3w" data-o="α|β|γ"></div></div></li>
+      <li>a = 2,0 cm, b = 10,1 cm, c = 9,9 cm<div class="row"><span>Hypotenuse:</span><div class="ch" data-q="PY3-4h" data-o="a|b|c"></div><span>rechter Winkel:</span><div class="ch" data-q="PY3-4w" data-o="α|β|γ"></div></div></li>
+    </ol>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+
+  <article class="task" data-task="PY4"><header><h3>Pythagoras im Alltag</h3><span class="star"></span></header>
+    <ol class="q">
+      <li><label class="f">Eine 5 m lange Leiter lehnt an einer Wand. Unten steht sie 1,4 m von der Wand entfernt. Wie hoch reicht sie? <input class="ans" data-k="n" data-q="PY4-1"> m</label></li>
+      <li><label class="f">Ein Bilderrahmen ist 40 cm breit und 30 cm hoch. Wie lang ist die Diagonale? <input class="ans" data-k="n" data-q="PY4-2"> cm</label></li>
+    </ol>
+    <p class="tip">Mach immer zuerst eine kleine Skizze und markiere den rechten Winkel.</p>
+    <div class="act"><button class="btn chk">Prüfen</button><p class="fb"></p></div>
+  </article>
+</section>
+
+<!-- ================= PROBE ================= -->
 <section id="probe">
   <h2>Probe-LEK</h2>
-  <p class="lead">35 Minuten, Taschenrechner erlaubt, 23 BE. Hier gibt es kein Prüfen nach jeder Aufgabe: erst alles lösen, dann abgeben. Begründungen schreibst du wie in der echten LEK aufs Blatt.</p>
-  <div class="task" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><span class="timer" id="tm">35:00</span><span><button class="btn" id="tstart">Start</button> <button class="btn sec" id="treset">Neu</button></span></div>
+  <p class="lead">Alle sechs Punkte des Plans. 40 Minuten, Taschenrechner erlaubt, 27 BE. Hier gibt es kein Prüfen nach jeder Aufgabe: erst alles lösen, dann abgeben. Begründungen und Rechenwege schreibst du wie in der echten LEK aufs Blatt.</p>
+  <div class="task" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><span class="timer" id="tm">40:00</span><span><button class="btn" id="tstart">Start</button> <button class="btn sec" id="treset">Neu</button></span></div>
 
-  <article class="task"><header><h3>Aufgabe 1 (3 BE)</h3></header>
-    <p>Handelt es sich um ein Zufallsexperiment?</p>
+  <article class="task"><header><h3>Aufgabe 1: Fachbegriffe (3 BE)</h3></header>
     <ol class="q" type="a">
-      <li>Ein Würfel, der auf allen Seiten eine 6 hat, wird geworfen.<div class="ch" data-q="D1-1"><button data-v="0">Ja</button><button data-v="1">Nein</button></div></li>
-      <li>Bei der Lottoziehung wird eine Kugel aus 49 Kugeln gezogen.<div class="ch" data-q="D1-2"><button data-v="0">Ja</button><button data-v="1">Nein</button></div></li>
-      <li>Man lässt einen Stein in einen Teich fallen und schaut, ob er untergeht.<div class="ch" data-q="D1-3"><button data-v="0">Ja</button><button data-v="1">Nein</button></div></li>
+      <li>„Beim Würfeln fällt eine 7“ ist ein …<div class="ch" data-q="D0-1" data-o="Ergebnis|sicheres Ereignis|unmögliches Ereignis"></div></li>
+      <li>„Beim Würfeln fällt höchstens eine 6“ ist ein …<div class="ch" data-q="D0-2" data-o="Ergebnis|sicheres Ereignis|unmögliches Ereignis"></div></li>
+      <li>Ist das Werfen einer Reißzwecke ein Laplace-Experiment?<div class="ch" data-q="D0-3" data-o="Ja|Nein"></div></li>
     </ol>
   </article>
 
-  <article class="task"><header><h3>Aufgabe 2 (7 BE)</h3></header>
-    <p>In einer Schale liegen 15 Kugeln mit den Nummern 1 bis 15.</p>
+  <article class="task"><header><h3>Aufgabe 2: Laplace-Regel (4 BE)</h3></header>
+    <p>In einer Schale liegen 15 Kugeln mit den Nummern 1 bis 15. A: „Die Nummer ist kleiner als 5.“</p>
     <ol class="q" type="a">
-      <li><label class="f">Ω = <input class="ans wide" data-k="s" data-q="D2-om" id="D2-om" autocomplete="off"></label></li>
-      <li><label class="f">A: „Die Nummer ist kleiner als 5.“ A = <input class="ans wide" data-k="s" data-q="D2-a" id="D2-a" autocomplete="off"></label>
-        <label class="f" style="margin-top:8px">B: „Die Nummer ist ungerade und größer als 8.“ B = <input class="ans wide" data-k="s" data-q="D2-b" id="D2-b" autocomplete="off"></label></li>
-      <li>Als gekürzter Bruch:<div class="row"><label class="f">P(A) = <input class="ans" data-k="n" data-red="1" data-q="D2-pa" id="D2-pa" autocomplete="off"></label><label class="f">P(B) = <input class="ans" data-k="n" data-red="1" data-q="D2-pb" id="D2-pb" autocomplete="off"></label></div></li>
+      <li><label class="f">A = <input class="ans wide" data-k="s" data-q="D2-a"></label></li>
+      <li><label class="f">P(A) als gekürzter Bruch = <input class="ans" data-k="n" data-red="1" data-q="D2-pa"></label></li>
       <li>Welches ist das Gegenereignis zu A?
-        <div class="ch col" data-q="D2-g"><button data-v="0">Die Nummer ist größer als 5.</button><button data-v="1">Die Nummer ist mindestens 5.</button><button data-v="2">Die Nummer ist größer als 4 und kleiner als 15.</button></div>
-        <div class="row"><label class="f">Seine Wahrscheinlichkeit = <input class="ans" data-k="n" data-red="1" data-q="D2-pg" id="D2-pg" autocomplete="off"></label></div></li>
+        <div class="ch col" data-q="D2-g" data-o="Die Nummer ist größer als 5.|Die Nummer ist mindestens 5.|Die Nummer ist größer als 4 und kleiner als 15."></div>
+        <div class="row"><label class="f">Seine Wahrscheinlichkeit = <input class="ans" data-k="n" data-red="1" data-q="D2-pg"></label></div></li>
     </ol>
   </article>
 
-  <article class="task"><header><h3>Aufgabe 3 (2 BE)</h3></header>
+  <article class="task"><header><h3>Aufgabe 3: Gedächtnis? (2 BE)</h3></header>
     <p>Max würfelt dreimal hintereinander eine 6. Welche Aussage trifft auf den vierten Wurf zu?</p>
-    <div class="ch col" data-q="D3"><button data-v="0">Eine 6 ist jetzt wahrscheinlicher.</button><button data-v="1">Eine 6 ist jetzt unwahrscheinlicher.</button><button data-v="2">Eine 6 hat wie bei jedem Wurf die Wahrscheinlichkeit 1/6.</button></div>
+    <div class="ch col" data-q="D3" data-o="Eine 6 ist jetzt wahrscheinlicher.|Eine 6 ist jetzt unwahrscheinlicher.|Eine 6 hat wie bei jedem Wurf die Wahrscheinlichkeit 1/6."></div>
   </article>
 
-  <article class="task"><header><h3>Aufgabe 4 (3 BE)</h3></header>
-    <p>Fülle die Schalen mit blauen und gelben Kugeln.</p>
-    <div class="urns">
-      <div class="urnbox" data-q="D4-1"><h4>a) P(blau) = 25 %</h4></div>
-      <div class="urnbox" data-q="D4-2"><h4>b) P(blau) = 2/3</h4></div>
-      <div class="urnbox" data-q="D4-3"><h4>c) P(blau) = 0,4</h4></div>
-    </div>
-  </article>
-
-  <article class="task"><header><h3>Aufgabe 5 (8 BE)</h3></header>
+  <article class="task"><header><h3>Aufgabe 4: Baumdiagramm (6 BE)</h3></header>
     <p>Ein Glücksrad hat 6 gleich große Felder: 3 rote (r), 2 blaue (b) und 1 grünes (g). Es wird zweimal gedreht. Beschrifte die Äste und berechne die Pfadwahrscheinlichkeiten.</p>
     <div class="tree" data-t="D5"></div>
     <ol class="q" type="a" start="3">
-      <li><label class="f">P(r; b) als gekürzter Bruch = <input class="ans" data-k="n" data-red="1" data-q="D5-c" id="D5-c" autocomplete="off"></label></li>
-      <li><label class="f">Hauptgewinn bei zweimal gleicher Farbe: P = <input class="ans" data-k="n" data-red="1" data-q="D5-d" id="D5-d" autocomplete="off"></label></li>
+      <li><label class="f">P(r; b) als gekürzter Bruch = <input class="ans" data-k="n" data-red="1" data-q="D5-c"></label></li>
+      <li><label class="f">Hauptgewinn bei zweimal gleicher Farbe: P = <input class="ans" data-k="n" data-red="1" data-q="D5-d"></label></li>
+    </ol>
+  </article>
+
+  <article class="task"><header><h3>Aufgabe 5: Dreiecke (4 BE)</h3></header>
+    <ol class="q" type="a">
+      <li>Gibt es ein Dreieck mit den Seiten 4 cm, 5 cm und 10 cm?<div class="ch" data-q="D6-1" data-o="Ja|Nein"></div></li>
+      <li><label class="f">α = 35°, β = 75°. γ = <input class="ans" data-k="n" data-q="D6-2"> °</label></li>
+      <li>Was für ein Dreieck ist das (nach Winkeln)?<div class="ch" data-q="D6-3" data-o="spitzwinklig|rechtwinklig|stumpfwinklig"></div></li>
+      <li><label class="f">Gleichschenkliges Dreieck, Basiswinkel je 52°. Winkel an der Spitze = <input class="ans" data-k="n" data-q="D6-4"> °</label></li>
+    </ol>
+  </article>
+
+  <article class="task"><header><h3>Aufgabe 6: Flächeninhalt (3 BE)</h3></header>
+    <ol class="q" type="a">
+      <li><label class="f">g = 7 cm, h = 4 cm. A = <input class="ans" data-k="n" data-q="D7-1"> cm²</label></li>
+      <li><label class="f">A = 30 cm², g = 12 cm. h = <input class="ans" data-k="n" data-q="D7-2"> cm</label> (2 BE)</li>
+    </ol>
+  </article>
+
+  <article class="task"><header><h3>Aufgabe 7: Pythagoras (5 BE)</h3></header>
+    <ol class="q" type="a">
+      <li><label class="f">Katheten 9 cm und 12 cm. Hypotenuse = <input class="ans" data-k="n" data-q="D8-1"> cm</label> (2 BE)</li>
+      <li><label class="f">Hypotenuse 17 cm, eine Kathete 8 cm. Andere Kathete = <input class="ans" data-k="n" data-q="D8-2"> cm</label> (2 BE)</li>
+      <li>Ist ein Dreieck mit den Seiten 7 cm, 24 cm und 25 cm rechtwinklig?<div class="ch" data-q="D8-3" data-o="Ja|Nein"></div></li>
     </ol>
   </article>
 
@@ -340,12 +605,11 @@ footer{max-width:860px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut)
 <footer><span>Fortschritt wird auf diesem Gerät gespeichert.</span><button class="btn sec" id="wipe">Alles zurücksetzen</button></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="cf"></canvas>
-
 <script>
 {
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a}
 function frac(s,pct){
-  s=String(s).trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/−/g,'-');
+  s=String(s).trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/−/g,'-').replace(/^(≈|~|ca\.?)/,'').replace(/(cm²|cm2|m²|m2|cm|mm|m|grad|°)$/,'');
   if(!s)return null;
   let isPct=!!pct;
   if(s.endsWith('%')){isPct=true;s=s.slice(0,-1)}
@@ -374,28 +638,32 @@ function setNorm(s){
 function hh(str,seed=7){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
 function ks(k,n){let s=(parseInt(hh(k),36)%4294967296)>>>0||1;const o=new Uint8Array(n);for(let i=0;i<n;i++){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;o[i]=s&255}return o}
 
-const H={"A1-1":["3qlsu86wnb"],"A1-2":["27u70newz6s"],"A1-3":["2626xowakdj"],"A1-4":["20kwpxnakms"],"A1-5":["1nqvhy27egb"],"A2-1":["1co18voq6f7"],"A2-2":["2fhf7xfkwzp"],"A2-3":["1dkbvgtnc2h"],"A2-4":["10b12x0tyw9"],"A3-om":["1s40dej4c0c"],"A3-a":["qjbkr16tv4"],"A3-b":["v8u840mt2p"],"A3-c":["1rxta7pg90u"],"A3-pa":["1vxurvs4h7n"],"A3-pb":["2efgv3av4sy"],"A3-pc":["2ee4td315sh"],"B1-1f":["1rqqafbs8d7"],"B1-1p":["qn166zy7lr"],"B1-2f":["re3qgsvypk"],"B1-2p":["10gl286k707"],"B1-3f":["vza6782thl"],"B1-3p":["gkzb8rttw4"],"B1-4f":["dk95hrsyu2"],"B1-4p":["1ycszxg7aux"],"B1-5f":["te2fb6xw5p"],"B1-5p":["2cuycj9g1qe"],"B1-6f":["10w928tzlu3"],"B1-6p":["2fux9jpiu17"],"B2-1c":["1er9xg0ghio"],"B2-1p":["222xhcj1eca"],"B2-2c":["1grg22mb1f2"],"B2-2p":["2g04rhyitzv"],"B2-3c":["y9atc11m89"],"B2-3p":["2av7jxgf02m"],"B3-1":["1grrxorxqd7"],"B3-2":["z7hd53t4x6"],"B3-3":["23wzkwp53fy"],"B3-4":["27tro89jrr8"],"B3-5":["1s42axds9f4"],"B3-6":["zbtc8udw35"],"B3-7":["fjfrctsr07"],"B4":["e8xdb572ii"],"C1-q1":["2ffk5zcdnix"],"C1-q2":["2cfrfrwbwhd"],"C1-q3":["10873sohlj8"],"C2-q1":["1hgwo0170zx"],"C2-q2":["1fdpoa5hw2o"],"C3-q1":["14yt3m4ht12"],"C3-q2":["2et6cpneoep"],"C3-q3":["1h9ck6zneq3"],"C4-q1":["whse7go34m"],"C4-q2":["28eslxyxu00"],"C4-q3":["vmtqwbwjh4"],"C1-b-0":["8hujrmqbch"],"C1-b-0-0":["1uivpjwz5kg"],"C1-l-0-0":["21kbg6tyf5n"],"C1-b-0-1":["1zcbkbnsqzs"],"C1-l-0-1":["xi6wsye2zw"],"C1-b-0-2":["18ti15hzi8y"],"C1-l-0-2":["1gxd8vr1373"],"C1-b-1":["k7jut5dwk9"],"C1-b-1-0":["qbkr3xlnen"],"C1-l-1-0":["1trrocla0kw"],"C1-b-1-1":["1xgpu8089by"],"C1-l-1-1":["xuwojxrhyq"],"C1-b-1-2":["6c94ii7qp4"],"C1-l-1-2":["k7g26jpter"],"C1-b-2":["bzugrrjbx0"],"C1-b-2-0":["27ntanpi0bh"],"C1-l-2-0":["xtarrefowz"],"C1-b-2-1":["1zevnni4t0h"],"C1-l-2-1":["1u5x08yl3f2"],"C1-b-2-2":["1tjz309qh4y"],"C1-l-2-2":["21lrjydlk3"],"C2-b-0":["2dfoq9nkabr"],"C2-b-0-0":["lh1de9kuap"],"C2-l-0-0":["1ju89nwxp7s"],"C2-b-0-1":["1a71n8rkcij"],"C2-l-0-1":["lwamlxnisw"],"C2-b-1":["1d1lfwavtnp"],"C2-b-1-0":["sqy56mdgzz"],"C2-l-1-0":["tum1uaqsxh"],"C2-b-1-1":["yrx5zvpq4w"],"C2-l-1-1":["ojn83ee46q"],"C3-b-0":["25xd5atd6bh"],"C3-b-0-0":["comceb1u35"],"C3-l-0-0":["alc8cc67"],"C3-b-0-1":["xpc0dab7o5"],"C3-l-0-1":["24w6wqumg3h"],"C3-b-1":["1kcr5fkrpan"],"C3-b-1-0":["1cx9x26l6hm"],"C3-l-1-0":["wpcacak8lo"],"C3-b-1-1":["vgro3qqfjm"],"C3-l-1-1":["1ut1d0t2844"],"D1-1":["p0ton72614"],"D1-2":["1iqfw0d1fn5"],"D1-3":["2a1sw4e3l8g"],"D2-om":["2enzw1ua2li"],"D2-a":["2dt30fr7oej"],"D2-b":["f07zrcxwfv"],"D2-pa":["1qh51s0k2g9"],"D2-pb":["30ffsugrec"],"D2-g":["3rzrapbfsk"],"D2-pg":["2a8xnakdvmg"],"D3":["pf9t7hpmmc"],"D4-1":["1ryi6zgg1zy"],"D4-2":["uq4db70hpp"],"D4-3":["1ehizmmum6"],"D5-b-0":["2flbj0z69tj"],"D5-b-0-0":["1ai86vsn1hm"],"D5-l-0-0":["pmg7g9i3y3"],"D5-b-0-1":["26kny2o4tmz"],"D5-l-0-1":["1yrw65gw5cz"],"D5-b-0-2":["znkic0rasq"],"D5-l-0-2":["27d3oabwnv1"],"D5-b-1":["1eh564noxc"],"D5-b-1-0":["26sislz0zgc"],"D5-l-1-0":["jncy67te7u"],"D5-b-1-1":["1wnjc8zeznl"],"D5-l-1-1":["1rvuu88yhtw"],"D5-b-1-2":["1pnn12xuyac"],"D5-l-1-2":["thotpt2ier"],"D5-b-2":["14aesl6xw8e"],"D5-b-2-0":["172zypzoc5k"],"D5-l-2-0":["l618nhc3qe"],"D5-b-2-1":["1ytdjxbcdpk"],"D5-l-2-1":["p7iml10oqe"],"D5-b-2-2":["16lvr7iowje"],"D5-l-2-2":["1d6opsylt3q"],"D5-c":["1n60zkx0sus"],"D5-d":["113kwhev6p6"]};
-const U=[{"id":"A1-1","q":["A1-1"],"h":"Frag dich: Gibt es mehr als ein mögliches Ergebnis? Und weiß man vorher, was passiert?","c":"zZF3CIDqCMz2Lt+qWdeNkKEIvEF6WHf/BuClgJKHC57apTutmFO59nhUI6mbUBlUfYN8IMLNgVCCpq1LRJNfyrmHmN2JYIHNkJ8oJRpAmoiUUutqD9W7V6RL4BeXe4fT5sCQH4gqvKHnssDorKkkbaB02t0FEaLOO1j94Q6O"},{"id":"A1-2","q":["A1-2"],"h":"Schau genau auf die Münze: Was kann alles oben liegen?","c":"8LpepXk1+nCYmpZdX7PJxHS0tMHkDLEOFJwQtE1xRq7ugAXeXzR/OTpf0AU5j0FA4GTunhrJ91bGKJL49+9GlUPgJfrnHGpQ2TUfJLOD/zQiX2itQ/mqigDnaB2oCAyAujzax7WNBYFEUXh2IJ97fYvbv4IrUkKsPiK7rQNLPCha4ZwLvA=="},{"id":"A1-3","q":["A1-3"],"h":"Gibt es mehrere Namen, die gezogen werden können? Weiß man vorher, welcher kommt?","c":"sq+8SvM4u5ZmdfURYdB1TLsKQLgY9WPUrgfts4OWAQIFe8i4ohUzIJ5Q8OxyhvUvfbUG3dkCsYYaRjGk4po8EHcXMroFM5Y2cUnRoD7Qb2NJIeqvLxQXxRWt/5AR3O7Hi9mdozo="},{"id":"A1-4","q":["A1-4"],"h":"Kann der Ball auch etwas anderes machen als fallen?","c":"sd/m9Yb/rA243a3ntgpCO0wR9WAqJr2TcairdJbJiZsRQpQvKx2HXpIACdA1p2pJwxd32YICCtiBv04D7HWchfu+jKvjBeixUBnHolsGc7Ipx7kayBYvrvN+U2JOdRcwdg+LLIgTiS9BWQzQ+9iJ"},{"id":"A1-5","q":["A1-5"],"h":"Welche Farben kann das Gummibärchen haben?","c":"ak1J2WvqsbnL/XWllqxliZ7naxy/GK068oxHCrz/BWvwOh3TJOjZDQAjmNazbm8si7c9dN7I2m5TB+KEUpZJ+cZW5Aff03QucJSOqaq655tN+hnCUcyK++DOJSNMFQlGqey77pgkE4izBShUSUd1J31feaYJhE+RgSu8Yg=="},{"id":"A2-1","q":["A2-1"],"h":"Ω ist die Liste von allem, was passieren kann. Schreibe jedes Ergebnis genau einmal auf.","c":"DNAy3YRN3g9Atyx8xsLfz6P5kIQZUXSBbKPE42huPo1DEk00G9r7jXfnzxjPWDxJU9HnlaFSMlsDY5lgx1UmtXOukJaDLgaJkgYnY2uwFSf3BciWHUdj7sDFIM2IlN0="},{"id":"A2-2","q":["A2-2"],"h":"Welche Seiten hat eine Münze?","c":"nqjWkvDlzev2MnfaTWhse1lOO9VrPiMRgkmeOkRrneVObGnfAIta8E/TucSaFZjrGg9cPQCaBpk="},{"id":"A2-3","q":["A2-3"],"h":"Welche Farben hat das Glücksrad? Jede Farbe einmal aufschreiben.","c":"LvTXkNdOSBY1Lkr1CYqxoNH3hiU8Fa1dclb5TEpU2Df3Wq8+a2UdETc7XJpU6stCbjNwvl/jUXr0ba1KaCXuq2BxAkIhqv9hYNYAd059I4rG"},{"id":"A2-4","q":["A2-4"],"h":"Erster Wurf K oder Z, zweiter Wurf K oder Z. Achtung: KZ und ZK sind verschieden!","c":"5CtXoQAFpWFlw3IiRGI8ptUOmMI2wO/EDgP9JISCN0hHgokvq2XVomK3J8Ktej1mItjaoYF5dZ/jPHZeJIM14CuTQ6uKhek6qxV/z8HO4XqNYZ4PY4Ymk4L2HQncSHNnQzzkNIVgGj2QZ33+2LN5DE+A48VL2AM0WxAS2uE8OLox2TRT4krlGzfqSg0HZauU9mKsl3OGUWC8CYLd"},{"id":"A3-om","q":["A3-om"],"h":"Alle Nummern, die in der Trommel liegen.","c":"5fcDgbuoLptl6+DmtTMLZIWS1805a7XhnLwgvqfyPydXHxngf5sgTkF4xEYUfDI4SZ/WYJTUd1A+F+t3FwNPGg=="},{"id":"A3-a","q":["A3-a"],"h":"Eine Primzahl hat genau zwei Teiler: 1 und sich selbst. Die 1 ist keine Primzahl!","c":"mwK1wi1+RpMhH6z7c1PhFeHsXJWrSey9hEcjuRyRRGK4PQhR6s5Zt1JWbfPudcphRoYbZjL3pEUvX3sifeBCylmFXlGRbgHORLsPQNOZQTBP+ZnEh0zhiep8l40oXKBiy23hO8AlSzn6jBTcRddU4SEPy1+L8Egz2Gbg+H+DnQol8fKjyhS3V0WSOrqbW2euJDST"},{"id":"A3-b","q":["A3-b"],"h":"„und“ heißt: beide Bedingungen gleichzeitig. Suche zuerst die Zahlen über 10, dann prüfe, welche durch 3 teilbar sind.","c":"qdeFPlYwV5JrUityx+kSCbEdhq6wpKU0IquBKnG3ZxHgWmzBGKnn71uMD8A+Ijx168dQ2mef4Gc4t5ZsKSKViPA5Q59VSSkUfGa1PeK9Mb/hsF/OG+oVJSRckXyP92kXMj0xcEM2BsUz"},{"id":"A3-c","q":["A3-c"],"h":"„oder“ heißt: eine Bedingung reicht. Sammle die Vielfachen von 5 und die Zahlen unter 3.","c":"tNAZR6JwK1+XQFLv33GfmLOZDg3p7eykGDq+GLsbsDdaeG8rKwwZqLCI5gEgrVzx3Lubgql3Gir2L++weGtfx3Gqu4iMUa8eTCALVelBkRsS7OOxvBhx6Pb/I8CEHEOskz0RnpXlEHI8IzQiUg1m5whIhnyqfJiAgwdS3ZGEKIvWSIIJ"},{"id":"A3-pa","q":["A3-pa"],"h":"Zähle, wie viele Zahlen in A sind. Teile durch 20 (alle Kugeln). Dann kürzen.","c":"hLdJlqf632q6vU16Vgw1aA54JI9mIboS4DGKHbOD1MokwokIdtL+I6RKBuiWmfXRDdUV0IgLAzrFu9/1XLwb1DASKWG3uA=="},{"id":"A3-pb","q":["A3-pb"],"h":"Wie viele Zahlen hat B? Teile durch 20.","c":"Gya+4w4wjs3OK5B7ymLeFPYoTt4CKw+6P9K8qUeVcSTzQrqKD5FFk8FLa0+3Pw4vuC6+F7Fb0gCqJMaW+9Br"},{"id":"A3-pc","q":["A3-pc"],"h":"Wie viele Zahlen hat C? Teile durch 20 und kürze.","c":"riVRr6z/Xe9ZApobATpOfrY0X3GKFByPFxpgMBu4Rl1XWcCQtjDbLxAGzH6DlOFqtdb41tq3/oM="},{"id":"B1-1","q":["B1-1f","B1-1p"],"h":"Welche Augenzahlen passen? Zähle sie und teile durch 6. Prozent: Bruch mal 100.","c":"dDk+LILEpMDLZ0aT4GVnYegZpKq0iHpJzl7E5SMyn/7OGQDb0F6nedzdB2IW6V8d0WyZPj9LHQ3U7y4="},{"id":"B1-2","q":["B1-2f","B1-2p"],"h":"Welche Zahlen von 1 bis 6 sind Primzahlen? Die 1 ist keine!","c":"p6yg3TDNhX4vN0P7H65YeYyaQN1XfPOjy9jKWKPvKBxPEfPOtcu3Uav8ZIfe8gZ143S0TJtsx1cfVpygErPcMzxAKShJseC/hxtN"},{"id":"B1-3","q":["B1-3f","B1-3p"],"h":"Gibt es auf dem Würfel überhaupt eine Zahl, die passt?","c":"QyawxqlFy6iSo1IeRSBZzFtorRHVVHkrzrq8GbBMGVibTonvNrPZjPIsJvCKMjoiByEBmO2JXgtQtaK4Ses72WZfHHerHMyx6JuRfyS7voa/TwYuzxtYw//8JBKWltehGPRvAm6iZWgpz49DTu7acPjF"},{"id":"B1-4","q":["B1-4f","B1-4p"],"h":"Welche Augenzahlen sind höchstens 6?","c":"JKRQmh8dXUoNYLGTrABTC2Y7ucepe39vmfxjDXJrsuenmYbGOhdI8JvaEqvdbfz1U2NaGcNT/+TAI3+Kd4tift2eBaeRIVVBBAiwE/4AgsQXGB0z2R7solT705zF5b4uCZSOraAZ2fY="},{"id":"B1-5","q":["B1-5f","B1-5p"],"h":"Gewinne geteilt durch alle Lose. Für Prozent: erweitere den Bruch auf den Nenner 100.","c":"9vq4uoORpN1EhPJ5ETZCs7fpZEhHfgb0VIfHR3XTZ6xPtWF5BH78beq1QulFZVpLgZO5bSdv4vZA1pLJjDrA9KYZcsyxTPPDKc4V9dJIGqb6e82+YjWHaUTs5RtXtxZ3"},{"id":"B1-6","q":["B1-6f","B1-6p"],"h":"„Keine Niete“ heißt: Gewinn oder Trostpreis. Zähle beide zusammen.","c":"MS3MtZYT5AdpdjOXk9Ygzy+ZWSI+iWoaTXxWMRMwTHwASFl76c4sXpmVelcYuX3iNK80yegBSsU2fhZ5dzieK7Ocj0wGLA=="},{"id":"B2-1","q":["B2-1c","B2-1p"],"h":"Das Gegenereignis enthält genau alle Ergebnisse, die NICHT in A sind. Prüfe: Ist die 4 dabei?","c":"I/ciYxICqpFitZiZ0ekioDTFLALVw+IZL0CdgV1B9fa6ndh8NlFZxngx2gqA/JZF512RVXOrQ8M/naLCiHpC9nFjBS8uAWV8V+BHCyT03nmuV8h9QaDnTMIEzU71aWu6D0cB6N6AFfA9ZhNH6qXd1YwLlISoWZq8vOXCh8s0njbDVGyNi2pokKAoSfJu3VYCXj9HjYFNLTqG8XmRNSIL9BTKAa36"},{"id":"B2-2","q":["B2-2c","B2-2p"],"h":"Das Gegenteil muss ALLE anderen Kugeln enthalten, nicht nur eine Farbe.","c":"nczsVw8KZSwyu9IuNejdBYZckwVTeBnuiwOykszbb2h4FCDApoByslXfs+upTztFxnibdsk6jeQ4ZaNEB0rxROHYOnaNlqbMZj4i/A2UslqDvvA6I0GgkWjROeVkBJd2k7KdXRVEaEJAZSni1/DeHg9hGoXcEFhN/GPdKfR8UWldl1fokCe1IERuLg=="},{"id":"B2-3","q":["B2-3c","B2-3p"],"h":"„Mindestens einmal Zahl“ heißt einmal oder zweimal. Was bleibt übrig?","c":"2DD3vbaMdwKdUpxZIFiwmGLwfgI4OvsBNDmtnAnp436fC574H3FFTmWJTrrEXrIns6WEBHveoLNk9g1CVw6DK27qXwRa6DECKrWvx3zEoq04VjLvRzLO+zb/oS4RwD4wWPQ9sDJGH01IiwE/22CGcXTZY8IIKnkxvOihXiiY9g=="},{"id":"B3-1","q":["B3-1"],"h":"Zähler = blaue Kugeln, Nenner = alle Kugeln. Gelbe = alle minus blaue.","c":"JTIx/hC+VrqRX5ogJHMGvFm2KUJcDVVkho4qkShH3OZJY+HzlawDh85IJn6MB4Ug62JDQ7xx8ttM6D3oGFSaemMLVdZqCvv0AtlNmND2STjFowCs/Edy+p3+tvEIXbuBo1IKtLTyFrznG+8rb3E="},{"id":"B3-2","q":["B3-2"],"h":"Zähler = blaue Kugeln, Nenner = alle Kugeln.","c":"7YT9ti29vbwT+7dvmKmFrVPERlDJHy305NVpeG15ZnzYa/Dq7hf18tkblR4lrHAnGfIvW38ZHM6ha2qcNt4l"},{"id":"B3-3","q":["B3-3"],"h":"Mach aus der Dezimalzahl zuerst einen Bruch und kürze ihn.","c":"rnwkHKyr1LioADaAuH/3ELwiuwzAOsh6ZgqI4FQ7S4rh1d5c4juyzozVmpmYTW15Hm6ZN+KpF/W9uyow+1xicnF9Nsw="},{"id":"B3-4","q":["B3-4"],"h":"Prozent heißt „von hundert“. Schreibe es als Bruch und kürze.","c":"vQXmMZI0XseiiBOXVv6moMniQk1Lq0Mx9KzgzB2L+acUHigovpJwKJOX/IZjR94kFbNARo3X"},{"id":"B3-5","q":["B3-5"],"h":"P = 0 heißt: Es kann nie passieren.","c":"2MJx+pLhscfpbwsLKAsfKPMr6nf6iPd32Qs96uFBdHVzWuGmXf3k5VLmXOWqvUcuq8cx5GOKW5ae9mF9vDU43tBkx7Aia1C7bURjPRo="},{"id":"B3-6","q":["B3-6"],"h":"P = 1 heißt: Es passiert sicher.","c":"5lag7xFpjgtqoiTFypqNmttfCED4HZe/psFP4H2/p9WtyGAqMdFzUGFrLKyO6LYTng7018UmXCdbbuxKllwyPpzO"},{"id":"B3-7","q":["B3-7"],"h":"Die 4 blauen sollen ein Drittel von allen sein. Wie viele Kugeln sind es dann insgesamt?","c":"g31+YK1jzjVZHNKo4TZT/v4RhSp2Vhb/C/7BgeJDSJkTfA8IrhbgtYB1QaOoRdgdCnPhBgExApZCFFJp5SaGvQR5NTjII7Fo661UiaFXED25iG+B"},{"id":"B4","q":["B4"],"h":"Kann ein Würfel sich merken, was er vorher gezeigt hat?","c":"nRnAyfzJfiRZ1P7RDbs4at/PYfFNPkvEIAjqm9/2ebYqUvsG26CI5XhDglebSKTYzZQcwll0CxG+xUd73JiTveJhkb1OaKRs+q9+8Ao8NigfEwk4wbmaMqe1cx/RlH15xE3Hdq8S0bW2vsl9f/4Voybp61hzVuFsB3QlhgOdCTdQ1N2QSiSp+vX+cHOygRzpcwY69vE2+O8pztzRglQpRoNfcYMNBSKUizwT2XIggo3rqYRR"},{"id":"B5","q":[],"h":"Rechne zuerst: Wie viele Flächen sind 1/2 von 6? 1/3 von 6? 1/6 von 6? Bei „1 oder rot“ zählst du jede Fläche nur einmal.","c":"wieFm0Wjui1psY0B+4DNbm/LqazBle4vNo8dk3hDajq9VtGjPZoRj/OTMALuoocriIu2mpKA97IWaloag7TepoYxc15KQ2JKhhhEHN77pG3u2XAyweUzfm39uyD4pp7TDxrmeKfe5jKaP/7BZUenS15Ve48v8qlxTnTVdV9H6rJCfLUz1NS4WDB2lPs/k00X+kZESLzTt4PO7z84zfhQjaFZG5vHXDuGnC8YX23+tRkbsv611o99cfN+kYNus/yI4puzAVimlzhtiCbu1kdMKbofw7iOGKqjUcmYpTUPUeR5LXLDtUmm3c6p75S6oW9KQD33j/rQJIi803ljGhFXa2sL09n0WfzQ2g=="},{"id":"C1-t","q":["C1-b-0","C1-b-0-0","C1-l-0-0","C1-b-0-1","C1-l-0-1","C1-b-0-2","C1-l-0-2","C1-b-1","C1-b-1-0","C1-l-1-0","C1-b-1-1","C1-l-1-1","C1-b-1-2","C1-l-1-2","C1-b-2","C1-b-2-0","C1-l-2-0","C1-b-2-1","C1-l-2-1","C1-b-2-2","C1-l-2-2"],"h":"Wie viele Felder hat jede Farbe? Teile durch 4. Für jeden Pfad nimmst du die zwei Äste mal.","c":"Re5/odceJ69uF7ORz166Gw+shIEfz48A3u87Zs/yHneMho35LiIlIhJtNzpcdvGg01Sv2f5bBlAt2VRRpkkdpSQdJJjITrnryrCjNTKbm5L6MYPzYMuSO+nRfYVZOpnZ91rKe8SqYym8CGkvDg2fLGvGRTqvg42sIAH57Fx/AfrNJaqKP7c9TG9aC57mnm2uzX0CTvLFJN2YTU7GSaFcqU1lWWLFyg=="},{"id":"C1-q1","q":["C1-q1"],"h":"Folge dem Pfad blau, dann blau, und nimm die Äste mal.","c":"Di0tPsYtNrd92zVUVy3HMkKmtkz/uKJEuy9h7n8="},{"id":"C1-q2","q":["C1-q2"],"h":"Welche Pfade haben zweimal dieselbe Farbe? Rechne jeden aus und addiere.","c":"w8wqBrQ/IFwglFeTM+uXIwSKSZLL1YTfMt5oze1vQvGVxdUi3IbMe59P+9im2jClt10R+roaUn5KeClLMZlLmfI6FCU6SmRYVnLA+3xlQZNcKMGkWfj9bW+twFmpBZHC/G1qp22vN7wW"},{"id":"C1-q3","q":["C1-q3"],"h":"Rechne zuerst das Gegenereignis „keinmal rot“ aus und ziehe es von 1 ab.","c":"ePsotpkNBz57+DPWSKxKgoFUxnEvSIcHHjHmG1byvncs2kkFco3X+cq3WyulVneFXZHOs/G43QEW6osqsCieEmAnIrW9GYFc/vErBcQQz9XyggvxV/qJA43nwe37xYMQYcHZeHUMbFMyoDIH1rro6r5ucOZyMMW1e9pQ82dI1rU="},{"id":"C2-t","q":["C2-b-0","C2-b-0-0","C2-l-0-0","C2-b-0-1","C2-l-0-1","C2-b-1","C2-b-1-0","C2-l-1-0","C2-b-1-1","C2-l-1-1"],"h":"Beim zweiten Zug ist eine Kugel weniger im Beutel. Welche Farbe hat jetzt eine Kugel weniger?","c":"kxir7mVBHnk/OLIi4Miy10B/6OO/Un8ipYZUdVb9mXg/mavGHIsmq/uWVYcu+L2IBJWqQT8Ieu3CxfhUTsthZfVq2CWVofu7+JevTFnAiBdATZ64eiQlUFuBYQxEPcMXThnjYSVPjc6HzX2T9TulWL4lVaLHGsGVDpplRPm8yOax8QDOQVSZhvC0CoMNA0RWnlA0n0KkuKcxGXdC7dzZ5t385aQXjArUJCYNS1UQjBBDJ88CpQuHLP5SrhtLDNTtdKSbsbRv8Ah6z5UAxuMxEMRFOOAbd4El8kLDBEw="},{"id":"C2-q1","q":["C2-q1"],"h":"Pfad rot, dann rot: Äste malnehmen.","c":"qAFI7A7mRJVhNoXImi17qccZ1okfqz0wSw=="},{"id":"C2-q2","q":["C2-q2"],"h":"Zwei Pfade passen: erst rot dann grün, oder erst grün dann rot. Beide ausrechnen und addieren.","c":"5clBHr2CoWJZb3Qz8QUGgWu9hepiivvRti0cYieZ/aGyNwM0r6hq3w8I3Qtk62G2K2RaKa9f/s5xE65q8IOtu2KMooOaUu/C4A=="},{"id":"C3-t","q":["C3-b-0","C3-b-0-0","C3-l-0-0","C3-b-0-1","C3-l-0-1","C3-b-1","C3-b-1-0","C3-l-1-0","C3-b-1-1","C3-l-1-1"],"h":"Kein Tor = 1 minus Treffer. Bei jedem Pfad die Äste malnehmen.","c":"AM/7PS3rtaNv3MWh4QjANQA/y04qVGaa7OPB+xDOu/cqk35ui4ychyVCmz/XXwsdhXEIe9L+pF1OK7iWX5OlGLpoz4sgXC0rex2Zo/u86n6tR7SbvpGV3dgIMNdh5A0lBowxVwVEWiOihfQfOJBhYtZxv7jaB0LjN+tGjZBshAAjxcpR298Qb3kFipsRYQZKGreGlA8i4NLWayeMJPlnLVk="},{"id":"C3-q1","q":["C3-q1"],"h":"Pfad Treffer, dann Treffer.","c":"mV2T5cWjY7yduzHBbE+8x7iQYREV+M6oQqAAIchqkas="},{"id":"C3-q2","q":["C3-q2"],"h":"Genau einmal: Welche zwei Pfade passen? Addieren.","c":"PyY+pREUj9Y8bly+45QKBs2Qfk32gTI032CQgZVONnS8/pCm6CCr4eYcq+NnBAv5ZwYYr813N+RH"},{"id":"C3-q3","q":["C3-q3"],"h":"„Höchstens ein Treffer“ heißt 0 oder 1 Treffer. Was ist das Gegenteil?","c":"+L0V5z5vCYOeNNuq7TsFHQqmZ9bOatzO4zVbNY7L0ZjxZbqQ41xmvX6vNkLIMnHVvnANgx02Qm1byFXmDZJ3D6jRMbKYxaBO7VJa8NrfWs8TYa0CDBOr2PPsPVhU8g=="},{"id":"C4-q1","q":["C4-q1"],"h":"Wie viele Ergebnisse hat die Münze, wie viele der Würfel? Jede Münzseite passt zu jeder Augenzahl.","c":"2ulASWKzkOQvGFqriwHuXtiaEmjVuRsLfIDX5jOXtQ5yENMqABq7/6tGbcSJDaOxZ8lttpkiuYpJkBxmHnVWWGWqEASEvtMXHTEZP+VlXxJmhWNRklX8RMM="},{"id":"C4-q2","q":["C4-q2"],"h":"P(Kopf) mal P(Augenzahl größer als 4). Dann kürzen.","c":"kmhyi/h/J00lY1GL+pedsncvbTp0J17dsJ9JlYCHH5DpjoETYlCLi+CB5WZxB+64hy6rk2YnOJY1ka6c+xL/a6JiRqIv"},{"id":"C4-q3","q":["C4-q3"],"h":"P(Zahl) mal P(Augenzahl höchstens 3). Dann kürzen.","c":"fc08mXonglJWidExgMIUKCr0qAAH/L7RBKQwN23kKl+zi0J6mu+DQsNK7FVESHWj9FcJVDyP7epHUNzIfUbGviMP5FH6PWqvMWyFaA=="},{"id":"D1-1","q":["D1-1"],"h":"Welche Zahlen kann dieser Würfel zeigen?","c":"fJ7PVHibkbE9sfRcwJ9rFYokXWp5Q9zgqnMwRquSpZl4zWaduRgmck5ll0yeUSZfj1gAiFRP6Gep6mLHjibDstnb7Dt6dB1wJmLBlVTDgO3IiWg="},{"id":"D1-2","q":["D1-2"],"h":"Weiß man vorher, welche Kugel kommt?","c":"j0S7KAzvfgBHORHiuRMvjRy0r9oYeChF8mknW9KARleKtmEysVm2fJa1CfLkAmJ5CT5OJHoz02rQyOhHQSJE8uh/LXsqqfGwvg=="},{"id":"D1-3","q":["D1-3"],"h":"Kann ein Stein im Wasser auch schwimmen?","c":"7PVJuG1D+AkcA/skS5dY7bQyGgaY1WRP1/Q9ljOk79e6a54QlqrbDbnVEmdMMIYhlQh8IIL80R9yimnJLAD+ZGckXnVmzt3Y1o8V7/4="},{"id":"D2-om","q":["D2-om"],"h":"Alle Nummern in der Schale.","c":"uaflCNhzNihkG1YXJUNIPD5+JbAIXQ5dSO+Lj/2/QwwA+V7DaFs="},{"id":"D2-a","q":["D2-a"],"h":"„Kleiner als 5“: Gehört die 5 selbst dazu?","c":"FPL8JAur2NW4MpG4EMnQq66FFVT3nBO02t8bALL30OUehC+RMPGa76o3LgWUmm/6xFgutZxZvmfe1TnOuSrN7lek0fhFAqoK5hz1g0Q="},{"id":"D2-b","q":["D2-b"],"h":"„und“: Die Zahl muss ungerade UND größer als 8 sein.","c":"6u//gs18h2pmcxadolO8xNOdQ6PX3xvVDqxga7IdEOwyO8dtCzv6u0Ryt107bdMpo6Dep9BXNBcWySrnT/TEqTER75tpIEh4wQ89WfTUeU40"},{"id":"D2-pa","q":["D2-pa"],"h":"Anzahl in A geteilt durch 15. Kann man kürzen?","c":"tYpMhPTseFm0SjHWAu41DF2dxlcgjL/Ydo6EnmC9mJl6LCo957tnGlMVyp6OvIYcglULkJ0vpQ=="},{"id":"D2-pb","q":["D2-pb"],"h":"Anzahl in B geteilt durch 15.","c":"MLt9inVC0Cp93Quthu9Kbm6isSrq2AdOhqDjlj75upF1KWg="},{"id":"D2-g","q":["D2-g","D2-pg"],"h":"Das Gegenereignis enthält ALLE Nummern, die nicht in A sind. Ist die 5 dabei? Und die 15?","c":"OFQRX+7gpY9i2ie2fbsx9S6uKdCozlKJF6TGbjk8WnXKUzZxK9RwkGhOihzBFTvJi4SLdpwTUCHYQhCKIRYicKyaNIl5OXfdJmLYWBopzA+wp/zsIM4HZWSNnup10IsZpBgsZuwhRF902VMGfb1MkA=="},{"id":"D3","q":["D3"],"h":"Hat ein Würfel ein Gedächtnis?","c":"y/jpKFuwAjTq9CvW6VyAHTrkwbTm3XJBUJxCTYNN5tN3991dVHl4B5oOj03obbdQjj3KJuALWSRH3LLERC+ur4Rr/8LosjwKaPcXLIW4+ZIPRXyoIybYUHA6ZyF1MmbO/A=="},{"id":"D4-1","q":["D4-1"],"h":"Prozent in einen Bruch umwandeln und kürzen.","c":"fInBOwPbbNCPRKB0Ro45tx1Z5cTyshDzxOUXvzw5tSvSCWubWAmbPiVsBFfp3UlH"},{"id":"D4-2","q":["D4-2"],"h":"Zähler = blaue Kugeln, Nenner = alle Kugeln.","c":"fmc4tnIuEg979InuWE08oSpS/yyZSfEr/gfoI6oeqtFe0ugyCppUMYnYkzb1TI+dT3AMhA=="},{"id":"D4-3","q":["D4-3"],"h":"Dezimalzahl in einen Bruch umwandeln und kürzen.","c":"DJafmN/B2rMbVFNZxMEnGSiYCvhnEUbMj7xgf3lTOiHVsR3Wco3ePZUl1OqW"},{"id":"D5-t","q":["D5-b-0","D5-b-0-0","D5-l-0-0","D5-b-0-1","D5-l-0-1","D5-b-0-2","D5-l-0-2","D5-b-1","D5-b-1-0","D5-l-1-0","D5-b-1-1","D5-l-1-1","D5-b-1-2","D5-l-1-2","D5-b-2","D5-b-2-0","D5-l-2-0","D5-b-2-1","D5-l-2-1","D5-b-2-2","D5-l-2-2"],"h":"Wie viele Felder hat jede Farbe? Teile durch 6. Pfade malnehmen.","c":"+nDeR3hztwZmQSiih6fcBQ5HBOwj6bqHOUDwqMIEUMyZi19E0iIIJnwscUNDa2QmOvVqP6mT52uKvS0u7f+b4ywlugWKhavkqUQZNv/o91KNOKlrunPW1207W5FyPep+H4Rvmq2R1aHWMEzgyqalS8/7N3VXJU0="},{"id":"D5-c","q":["D5-c"],"h":"Pfad rot, dann blau: Äste malnehmen.","c":"XrTNlfKfp8F56uj/b8UwNFQ="},{"id":"D5-d","q":["D5-d"],"h":"Welche Pfade haben zweimal dieselbe Farbe? Ausrechnen, gleichnamig machen, addieren.","c":"LPpvdsbL1/0Wxsawv2GIFHsVCCLo348m6Ip+kKb9agPpDlIdLbbPoU7jZkDEDYAcoZtNkmzExHvFbgOqti3vm5uCgz8Igerh66HH3pLIczfuZr17bQXdE3BBX5HqrFVdaWyudl/ovH7Is5vReYDs"}];
-const TASKS=['A1','A2','A3','B1','B2','B3','B4','B5','C1','C2','C3','C4'];
+const H={"A1-1":["3qlsu86wnb"],"A1-2":["27u70newz6s"],"A1-3":["2626xowakdj"],"A1-4":["20kwpxnakms"],"A1-5":["1nqvhy27egb"],"A2-1":["1co18voq6f7"],"A2-2":["2fhf7xfkwzp"],"A2-3":["1dkbvgtnc2h"],"A2-4":["10b12x0tyw9"],"BG-1":["1yol5m8dnfq"],"BG-2":["1mdnz1ng81c"],"BG-3":["1wuluj5rmcy"],"BG-4":["1gmtbgrmn3t"],"BG-5":["1h9rtjxzg4r"],"LP-1":["3ueiu0putw"],"LP-2":["1vqcjgff3up"],"LP-3":["x2nrvp4825"],"LP-4":["aj4fz418es"],"LP-5":["em83ime99y"],"A3-om":["1s40dej4c0c"],"A3-a":["qjbkr16tv4"],"A3-b":["v8u840mt2p"],"A3-c":["1rxta7pg90u"],"A3-pa":["1vxurvs4h7n"],"A3-pb":["2efgv3av4sy"],"A3-pc":["2ee4td315sh"],"W20-as":["1z3cin7z67w"],"W20-ap":["r75cee2ajs"],"W20-bs":["rv6hio560p"],"W20-bp":["126bw50wi2s"],"W20-cs":["adcu1ue89p"],"W20-cp":["ktr2uedda9"],"W20-ds":["1ztduyals9c"],"W20-dp":["1q0ccxqkzr1"],"W20-es":["1k0kq9wwoeg"],"W20-ep":["269qxlktuav"],"W20-fs":["1wtri8yivky"],"W20-fp":["2denji37q26"],"MU-a":["zewzv77d18"],"MU-b":["11qu7xh4fk1"],"MU-c":["1y7mov6q9up"],"MU-d":["1bvnvhoa4oz"],"B1-1f":["1rqqafbs8d7"],"B1-1p":["qn166zy7lr"],"B1-2f":["re3qgsvypk"],"B1-2p":["10gl286k707"],"B1-3f":["vza6782thl"],"B1-3p":["gkzb8rttw4"],"B1-4f":["dk95hrsyu2"],"B1-4p":["1ycszxg7aux"],"B1-5f":["te2fb6xw5p"],"B1-5p":["2cuycj9g1qe"],"B1-6f":["10w928tzlu3"],"B1-6p":["2fux9jpiu17"],"B2-1c":["1er9xg0ghio"],"B2-1p":["222xhcj1eca"],"B2-2c":["1grg22mb1f2"],"B2-2p":["2g04rhyitzv"],"B2-3c":["y9atc11m89"],"B2-3p":["2av7jxgf02m"],"B3-1":["1grrxorxqd7"],"B3-2":["z7hd53t4x6"],"B3-3":["23wzkwp53fy"],"B3-4":["27tro89jrr8"],"B3-5":["1s42axds9f4"],"B3-6":["zbtc8udw35"],"B3-7":["fjfrctsr07"],"B4":["e8xdb572ii"],"GR-b-0":["a5cz5g4asu"],"GR-b-0-0":["z0h7umu4t5"],"GR-l-0-0":["17ba4ladjgq"],"GR-b-0-1":["dcxlxtfunz"],"GR-l-0-1":["2ffw4d3zw4p"],"GR-b-0-2":["28nygb3qnyn"],"GR-l-0-2":["udexbnj4vf"],"GR-b-1":["6fenbv874w"],"GR-b-1-0":["1kzh5cfiene"],"GR-l-1-0":["x7ue638tqg"],"GR-b-1-1":["258nz93mvuh"],"GR-l-1-1":["p61sm2eyty"],"GR-b-1-2":["14pmeug4lgv"],"GR-l-1-2":["1qqd2wfvsw0"],"GR-b-2":["2evbc3437we"],"GR-b-2-0":["1i8bc90keb4"],"GR-l-2-0":["1wxas4fcdgs"],"GR-b-2-1":["1pe6e7ubmbs"],"GR-l-2-1":["15lfqbl0bsb"],"GR-b-2-2":["1x5auk2c5ns"],"GR-l-2-2":["nh3rkut507"],"GR-s2":["133rk0biw54"],"GR-s3":["1k9bc588ffv"],"GR-s4":["1l58pqwtuih"],"GR-s5":["dagmxwjyfi"],"GR-s6":["qn9z6i09gt"],"GR-c":["1qly4ui2cmi"],"GR-d":["6k1eh4e2hd"],"C1-b-0":["8hujrmqbch"],"C1-b-0-0":["1uivpjwz5kg"],"C1-l-0-0":["21kbg6tyf5n"],"C1-b-0-1":["1zcbkbnsqzs"],"C1-l-0-1":["xi6wsye2zw"],"C1-b-0-2":["18ti15hzi8y"],"C1-l-0-2":["1gxd8vr1373"],"C1-b-1":["k7jut5dwk9"],"C1-b-1-0":["qbkr3xlnen"],"C1-l-1-0":["1trrocla0kw"],"C1-b-1-1":["1xgpu8089by"],"C1-l-1-1":["xuwojxrhyq"],"C1-b-1-2":["6c94ii7qp4"],"C1-l-1-2":["k7g26jpter"],"C1-b-2":["bzugrrjbx0"],"C1-b-2-0":["27ntanpi0bh"],"C1-l-2-0":["xtarrefowz"],"C1-b-2-1":["1zevnni4t0h"],"C1-l-2-1":["1u5x08yl3f2"],"C1-b-2-2":["1tjz309qh4y"],"C1-l-2-2":["21lrjydlk3"],"C1-q1":["2ffk5zcdnix"],"C1-q2":["2cfrfrwbwhd"],"C1-q3":["10873sohlj8"],"C2-b-0":["2dfoq9nkabr"],"C2-b-0-0":["lh1de9kuap"],"C2-l-0-0":["1ju89nwxp7s"],"C2-b-0-1":["1a71n8rkcij"],"C2-l-0-1":["lwamlxnisw"],"C2-b-1":["1d1lfwavtnp"],"C2-b-1-0":["sqy56mdgzz"],"C2-l-1-0":["tum1uaqsxh"],"C2-b-1-1":["yrx5zvpq4w"],"C2-l-1-1":["ojn83ee46q"],"C2-q1":["1hgwo0170zx"],"C2-q2":["1fdpoa5hw2o"],"C3-b-0":["25xd5atd6bh"],"C3-b-0-0":["comceb1u35"],"C3-l-0-0":["alc8cc67"],"C3-b-0-1":["xpc0dab7o5"],"C3-l-0-1":["24w6wqumg3h"],"C3-b-1":["1kcr5fkrpan"],"C3-b-1-0":["1cx9x26l6hm"],"C3-l-1-0":["wpcacak8lo"],"C3-b-1-1":["vgro3qqfjm"],"C3-l-1-1":["1ut1d0t2844"],"C3-q1":["14yt3m4ht12"],"C3-q2":["2et6cpneoep"],"C3-q3":["1h9ck6zneq3"],"MI-n1":["abi1wqkw16"],"MI-n2":["1cxueq61dfv"],"MI-n3":["1qqr1bw5h0e"],"MI-b":["7h924rown1"],"MI-c":["1du80zg9clw"],"MI-d":["i0bp84s4qc"],"C4-q1":["whse7go34m"],"C4-q2":["28eslxyxu00"],"C4-q3":["vmtqwbwjh4"],"DA-1":["kxo6cj74i"],"DA-2":["wj6exkufzv"],"DA-3":["1hp06m6yh3n"],"DA-4":["ciypw3dx4m"],"DA-5":["1fnpcme67hr"],"DA-6":["m0oyg8ad1z"],"DA-7":["2fkdhf5yya1"],"DW-1":["12966s991xc"],"DW-2":["xcige4yf9y"],"DW-3":["1wj1k8ndxem"],"DW-4":["z0cbiph5dz"],"DU-1":["1xorqprdja"],"DU-2":["u0mr6vjanz"],"DU-3":["1ltujxcn2mq"],"DU-4":["1b0tdftlyaf"],"DU-5":["2fftgdc55"],"DS-1":["1rms871r034"],"DS-2":["qd3tig0w2s"],"DS-3":["10yobr6ucwr"],"DS-4":["18dkfzomtgv"],"DB-1":["dh09apm199"],"DB-2":["8zgdioybq3"],"DB-3":["1w5bft33q6n"],"DB-4":["1944docj9db"],"FA1-1":["1hq0f5or9f4"],"FA1-2":["euuweqwj5r"],"FA1-3":["1wabm49e1n0"],"FA1-4":["1uq4gltwgvg"],"FA2-1":["1thua73rmg5"],"FA2-2":["14slp608vhs"],"FA2-3":["1s0psd3dcsd"],"FA2-4":["mjmfkfktq9"],"PY1-1":["1ai5zn6uqn3"],"PY1-2":["auvgw6beqj"],"PY1-3":["11sokl0hs9v"],"PY1-4":["41ta606q3a"],"PY2-1":["1jfs0hq5546"],"PY2-2":["294axkbecuu"],"PY2-3":["1bms36iqund"],"PY2-4":["9b4771ah9a"],"PY2-5":["6sc13srg6i"],"PY2-6":["16kq2xf4ldh"],"PY3-1w":["yzhq34hf14"],"PY3-1h":["293im36l7c2"],"PY3-2w":["1dffmee3j95"],"PY3-2h":["c5zyv38gjh"],"PY3-3w":["28z52gr8rqw"],"PY3-3h":["194fk6qir8d"],"PY3-4w":["90v4m8wuz4"],"PY3-4h":["2970ukg4lpt"],"PY4-1":["267rmo4yu8b"],"PY4-2":["22xwppwo5jm"],"D0-1":["xj14lb6vsg"],"D0-2":["cl7hevx798"],"D0-3":["1707z65ytll"],"D2-a":["2dt30fr7oej"],"D2-pa":["1qh51s0k2g9"],"D2-g":["3rzrapbfsk"],"D2-pg":["2a8xnakdvmg"],"D3":["pf9t7hpmmc"],"D5-b-0":["2flbj0z69tj"],"D5-b-0-0":["1ai86vsn1hm"],"D5-l-0-0":["pmg7g9i3y3"],"D5-b-0-1":["26kny2o4tmz"],"D5-l-0-1":["1yrw65gw5cz"],"D5-b-0-2":["znkic0rasq"],"D5-l-0-2":["27d3oabwnv1"],"D5-b-1":["1eh564noxc"],"D5-b-1-0":["26sislz0zgc"],"D5-l-1-0":["jncy67te7u"],"D5-b-1-1":["1wnjc8zeznl"],"D5-l-1-1":["1rvuu88yhtw"],"D5-b-1-2":["1pnn12xuyac"],"D5-l-1-2":["thotpt2ier"],"D5-b-2":["14aesl6xw8e"],"D5-b-2-0":["172zypzoc5k"],"D5-l-2-0":["l618nhc3qe"],"D5-b-2-1":["1ytdjxbcdpk"],"D5-l-2-1":["p7iml10oqe"],"D5-b-2-2":["16lvr7iowje"],"D5-l-2-2":["1d6opsylt3q"],"D5-c":["1n60zkx0sus"],"D5-d":["113kwhev6p6"],"D6-1":["240ss3k9qcv"],"D6-2":["165ta63m99m"],"D6-3":["q0stpgm1p4"],"D6-4":["22l7ndnl3fa"],"D7-1":["27f6r0n6opd"],"D7-2":["ezhtov3dss"],"D8-1":["f9urjcm5tr"],"D8-2":["xsga810wtx"],"D8-3":["1zw53dwynmg"]};
+const U=[{"id":"A1-1","q":["A1-1"],"h":"Frag dich: Gibt es mehr als ein mögliches Ergebnis? Und weiß man vorher, was passiert?","c":"zZF3CIDqCMz2Lt+qWdeNkKEIvEF6WHf/BuClgJKHC57apTutmFO59nhUI6mbUBlUfYN8IMLNgVCCpq1LRJNfyrmHmN2JYIHNkJ8oJRpAmoiUUutqD9W7V6RL4BeXe4fT5sCQH4gqvKHnssDorKkkbaB02t0FEaLOO1j94Q6O"},{"id":"A1-2","q":["A1-2"],"h":"Schau genau auf die Münze: Was kann alles oben liegen?","c":"8LpepXk1+nCYmpZdX7PJxHS0tMHkDLEOFJwQtE1xRq7ugAXeXzR/OTpf0AU5j0FA4GTunhrJ91bGKJL49+9GlUPgJfrnHGpQ2TUfJLOD/zQiX2itQ/mqigDnaB2oCAyAujzax7WNBYFEUXh2IJ97fYvbv4IrUkKsPiK7rQNLPCha4ZwLvA=="},{"id":"A1-3","q":["A1-3"],"h":"Gibt es mehrere Namen, die gezogen werden können? Weiß man vorher, welcher kommt?","c":"sq+8SvM4u5ZmdfURYdB1TLsKQLgY9WPUrgfts4OWAQIFe8i4ohUzIJ5Q8OxyhvUvfbUG3dkCsYYaRjGk4po8EHcXMroFM5Y2cUnRoD7Qb2NJIeqvLxQXxRWt/5AR3O7Hi9mdozo="},{"id":"A1-4","q":["A1-4"],"h":"Kann der Ball auch etwas anderes machen als fallen?","c":"sd/m9Yb/rA243a3ntgpCO0wR9WAqJr2TcairdJbJiZsRQpQvKx2HXpIACdA1p2pJwxd32YICCtiBv04D7HWchfu+jKvjBeixUBnHolsGc7Ipx7kayBYvrvN+U2JOdRcwdg+LLIgTiS9BWQzQ+9iJ"},{"id":"A1-5","q":["A1-5"],"h":"Welche Farben kann das Gummibärchen haben?","c":"ak1J2WvqsbnL/XWllqxliZ7naxy/GK068oxHCrz/BWvwOh3TJOjZDQAjmNazbm8si7c9dN7I2m5TB+KEUpZJ+cZW5Aff03QucJSOqaq655tN+hnCUcyK++DOJSNMFQlGqey77pgkE4izBShUSUd1J31feaYJhE+RgSu8Yg=="},{"id":"A2-1","q":["A2-1"],"h":"Ω ist die Liste von allem, was passieren kann. Schreibe jedes Ergebnis genau einmal auf.","c":"DNAy3YRN3g9Atyx8xsLfz6P5kIQZUXSBbKPE42huPo1DEk00G9r7jXfnzxjPWDxJU9HnlaFSMlsDY5lgx1UmtXOukJaDLgaJkgYnY2uwFSf3BciWHUdj7sDFIM2IlN0="},{"id":"A2-2","q":["A2-2"],"h":"Welche Seiten hat eine Münze?","c":"nqjWkvDlzev2MnfaTWhse1lOO9VrPiMRgkmeOkRrneVObGnfAIta8E/TucSaFZjrGg9cPQCaBpk="},{"id":"A2-3","q":["A2-3"],"h":"Welche Farben hat das Glücksrad? Jede Farbe einmal aufschreiben.","c":"LvTXkNdOSBY1Lkr1CYqxoNH3hiU8Fa1dclb5TEpU2Df3Wq8+a2UdETc7XJpU6stCbjNwvl/jUXr0ba1KaCXuq2BxAkIhqv9hYNYAd059I4rG"},{"id":"A2-4","q":["A2-4"],"h":"Erster Wurf K oder Z, zweiter Wurf K oder Z. Achtung: KZ und ZK sind verschieden!","c":"5CtXoQAFpWFlw3IiRGI8ptUOmMI2wO/EDgP9JISCN0hHgokvq2XVomK3J8Ktej1mItjaoYF5dZ/jPHZeJIM14CuTQ6uKhek6qxV/z8HO4XqNYZ4PY4Ymk4L2HQncSHNnQzzkNIVgGj2QZ33+2LN5DE+A48VL2AM0WxAS2uE8OLox2TRT4krlGzfqSg0HZauU9mKsl3OGUWC8CYLd"},{"id":"A3-om","q":["A3-om"],"h":"Alle Nummern, die in der Trommel liegen.","c":"5fcDgbuoLptl6+DmtTMLZIWS1805a7XhnLwgvqfyPydXHxngf5sgTkF4xEYUfDI4SZ/WYJTUd1A+F+t3FwNPGg=="},{"id":"A3-a","q":["A3-a"],"h":"Eine Primzahl hat genau zwei Teiler: 1 und sich selbst. Die 1 ist keine Primzahl!","c":"mwK1wi1+RpMhH6z7c1PhFeHsXJWrSey9hEcjuRyRRGK4PQhR6s5Zt1JWbfPudcphRoYbZjL3pEUvX3sifeBCylmFXlGRbgHORLsPQNOZQTBP+ZnEh0zhiep8l40oXKBiy23hO8AlSzn6jBTcRddU4SEPy1+L8Egz2Gbg+H+DnQol8fKjyhS3V0WSOrqbW2euJDST"},{"id":"A3-b","q":["A3-b"],"h":"„und“ heißt: beide Bedingungen gleichzeitig. Suche zuerst die Zahlen über 10, dann prüfe, welche durch 3 teilbar sind.","c":"qdeFPlYwV5JrUityx+kSCbEdhq6wpKU0IquBKnG3ZxHgWmzBGKnn71uMD8A+Ijx168dQ2mef4Gc4t5ZsKSKViPA5Q59VSSkUfGa1PeK9Mb/hsF/OG+oVJSRckXyP92kXMj0xcEM2BsUz"},{"id":"A3-c","q":["A3-c"],"h":"„oder“ heißt: eine Bedingung reicht. Sammle die Vielfachen von 5 und die Zahlen unter 3.","c":"tNAZR6JwK1+XQFLv33GfmLOZDg3p7eykGDq+GLsbsDdaeG8rKwwZqLCI5gEgrVzx3Lubgql3Gir2L++weGtfx3Gqu4iMUa8eTCALVelBkRsS7OOxvBhx6Pb/I8CEHEOskz0RnpXlEHI8IzQiUg1m5whIhnyqfJiAgwdS3ZGEKIvWSIIJ"},{"id":"A3-pa","q":["A3-pa"],"h":"Zähle, wie viele Zahlen in A sind. Teile durch 20 (alle Kugeln). Dann kürzen.","c":"hLdJlqf632q6vU16Vgw1aA54JI9mIboS4DGKHbOD1MokwokIdtL+I6RKBuiWmfXRDdUV0IgLAzrFu9/1XLwb1DASKWG3uA=="},{"id":"A3-pb","q":["A3-pb"],"h":"Wie viele Zahlen hat B? Teile durch 20.","c":"Gya+4w4wjs3OK5B7ymLeFPYoTt4CKw+6P9K8qUeVcSTzQrqKD5FFk8FLa0+3Pw4vuC6+F7Fb0gCqJMaW+9Br"},{"id":"A3-pc","q":["A3-pc"],"h":"Wie viele Zahlen hat C? Teile durch 20 und kürze.","c":"riVRr6z/Xe9ZApobATpOfrY0X3GKFByPFxpgMBu4Rl1XWcCQtjDbLxAGzH6DlOFqtdb41tq3/oM="},{"id":"B1-1","q":["B1-1f","B1-1p"],"h":"Welche Augenzahlen passen? Zähle sie und teile durch 6. Prozent: Bruch mal 100.","c":"dDk+LILEpMDLZ0aT4GVnYegZpKq0iHpJzl7E5SMyn/7OGQDb0F6nedzdB2IW6V8d0WyZPj9LHQ3U7y4="},{"id":"B1-2","q":["B1-2f","B1-2p"],"h":"Welche Zahlen von 1 bis 6 sind Primzahlen? Die 1 ist keine!","c":"p6yg3TDNhX4vN0P7H65YeYyaQN1XfPOjy9jKWKPvKBxPEfPOtcu3Uav8ZIfe8gZ143S0TJtsx1cfVpygErPcMzxAKShJseC/hxtN"},{"id":"B1-3","q":["B1-3f","B1-3p"],"h":"Gibt es auf dem Würfel überhaupt eine Zahl, die passt?","c":"QyawxqlFy6iSo1IeRSBZzFtorRHVVHkrzrq8GbBMGVibTonvNrPZjPIsJvCKMjoiByEBmO2JXgtQtaK4Ses72WZfHHerHMyx6JuRfyS7voa/TwYuzxtYw//8JBKWltehGPRvAm6iZWgpz49DTu7acPjF"},{"id":"B1-4","q":["B1-4f","B1-4p"],"h":"Welche Augenzahlen sind höchstens 6?","c":"JKRQmh8dXUoNYLGTrABTC2Y7ucepe39vmfxjDXJrsuenmYbGOhdI8JvaEqvdbfz1U2NaGcNT/+TAI3+Kd4tift2eBaeRIVVBBAiwE/4AgsQXGB0z2R7solT705zF5b4uCZSOraAZ2fY="},{"id":"B1-5","q":["B1-5f","B1-5p"],"h":"Gewinne geteilt durch alle Lose. Für Prozent: erweitere den Bruch auf den Nenner 100.","c":"9vq4uoORpN1EhPJ5ETZCs7fpZEhHfgb0VIfHR3XTZ6xPtWF5BH78beq1QulFZVpLgZO5bSdv4vZA1pLJjDrA9KYZcsyxTPPDKc4V9dJIGqb6e82+YjWHaUTs5RtXtxZ3"},{"id":"B1-6","q":["B1-6f","B1-6p"],"h":"„Keine Niete“ heißt: Gewinn oder Trostpreis. Zähle beide zusammen.","c":"MS3MtZYT5AdpdjOXk9Ygzy+ZWSI+iWoaTXxWMRMwTHwASFl76c4sXpmVelcYuX3iNK80yegBSsU2fhZ5dzieK7Ocj0wGLA=="},{"id":"B2-1","q":["B2-1c","B2-1p"],"h":"Das Gegenereignis enthält genau alle Ergebnisse, die NICHT in A sind. Prüfe: Ist die 4 dabei?","c":"I/ciYxICqpFitZiZ0ekioDTFLALVw+IZL0CdgV1B9fa6ndh8NlFZxngx2gqA/JZF512RVXOrQ8M/naLCiHpC9nFjBS8uAWV8V+BHCyT03nmuV8h9QaDnTMIEzU71aWu6D0cB6N6AFfA9ZhNH6qXd1YwLlISoWZq8vOXCh8s0njbDVGyNi2pokKAoSfJu3VYCXj9HjYFNLTqG8XmRNSIL9BTKAa36"},{"id":"B2-2","q":["B2-2c","B2-2p"],"h":"Das Gegenteil muss ALLE anderen Kugeln enthalten, nicht nur eine Farbe.","c":"nczsVw8KZSwyu9IuNejdBYZckwVTeBnuiwOykszbb2h4FCDApoByslXfs+upTztFxnibdsk6jeQ4ZaNEB0rxROHYOnaNlqbMZj4i/A2UslqDvvA6I0GgkWjROeVkBJd2k7KdXRVEaEJAZSni1/DeHg9hGoXcEFhN/GPdKfR8UWldl1fokCe1IERuLg=="},{"id":"B2-3","q":["B2-3c","B2-3p"],"h":"„Mindestens einmal Zahl“ heißt einmal oder zweimal. Was bleibt übrig?","c":"2DD3vbaMdwKdUpxZIFiwmGLwfgI4OvsBNDmtnAnp436fC574H3FFTmWJTrrEXrIns6WEBHveoLNk9g1CVw6DK27qXwRa6DECKrWvx3zEoq04VjLvRzLO+zb/oS4RwD4wWPQ9sDJGH01IiwE/22CGcXTZY8IIKnkxvOihXiiY9g=="},{"id":"B3-1","q":["B3-1"],"h":"Zähler = blaue Kugeln, Nenner = alle Kugeln. Gelbe = alle minus blaue.","c":"JTIx/hC+VrqRX5ogJHMGvFm2KUJcDVVkho4qkShH3OZJY+HzlawDh85IJn6MB4Ug62JDQ7xx8ttM6D3oGFSaemMLVdZqCvv0AtlNmND2STjFowCs/Edy+p3+tvEIXbuBo1IKtLTyFrznG+8rb3E="},{"id":"B3-2","q":["B3-2"],"h":"Zähler = blaue Kugeln, Nenner = alle Kugeln.","c":"7YT9ti29vbwT+7dvmKmFrVPERlDJHy305NVpeG15ZnzYa/Dq7hf18tkblR4lrHAnGfIvW38ZHM6ha2qcNt4l"},{"id":"B3-3","q":["B3-3"],"h":"Mach aus der Dezimalzahl zuerst einen Bruch und kürze ihn.","c":"rnwkHKyr1LioADaAuH/3ELwiuwzAOsh6ZgqI4FQ7S4rh1d5c4juyzozVmpmYTW15Hm6ZN+KpF/W9uyow+1xicnF9Nsw="},{"id":"B3-4","q":["B3-4"],"h":"Prozent heißt „von hundert“. Schreibe es als Bruch und kürze.","c":"vQXmMZI0XseiiBOXVv6moMniQk1Lq0Mx9KzgzB2L+acUHigovpJwKJOX/IZjR94kFbNARo3X"},{"id":"B3-5","q":["B3-5"],"h":"P = 0 heißt: Es kann nie passieren.","c":"2MJx+pLhscfpbwsLKAsfKPMr6nf6iPd32Qs96uFBdHVzWuGmXf3k5VLmXOWqvUcuq8cx5GOKW5ae9mF9vDU43tBkx7Aia1C7bURjPRo="},{"id":"B3-6","q":["B3-6"],"h":"P = 1 heißt: Es passiert sicher.","c":"5lag7xFpjgtqoiTFypqNmttfCED4HZe/psFP4H2/p9WtyGAqMdFzUGFrLKyO6LYTng7018UmXCdbbuxKllwyPpzO"},{"id":"B3-7","q":["B3-7"],"h":"Die 4 blauen sollen ein Drittel von allen sein. Wie viele Kugeln sind es dann insgesamt?","c":"g31+YK1jzjVZHNKo4TZT/v4RhSp2Vhb/C/7BgeJDSJkTfA8IrhbgtYB1QaOoRdgdCnPhBgExApZCFFJp5SaGvQR5NTjII7Fo661UiaFXED25iG+B"},{"id":"B4","q":["B4"],"h":"Kann ein Würfel sich merken, was er vorher gezeigt hat?","c":"nRnAyfzJfiRZ1P7RDbs4at/PYfFNPkvEIAjqm9/2ebYqUvsG26CI5XhDglebSKTYzZQcwll0CxG+xUd73JiTveJhkb1OaKRs+q9+8Ao8NigfEwk4wbmaMqe1cx/RlH15xE3Hdq8S0bW2vsl9f/4Voybp61hzVuFsB3QlhgOdCTdQ1N2QSiSp+vX+cHOygRzpcwY69vE2+O8pztzRglQpRoNfcYMNBSKUizwT2XIggo3rqYRR"},{"id":"B5","q":[],"h":"Rechne zuerst: Wie viele Flächen sind 1/2 von 6? 1/3 von 6? 1/6 von 6? Bei „1 oder rot“ zählst du jede Fläche nur einmal.","c":"wieFm0Wjui1psY0B+4DNbm/LqazBle4vNo8dk3hDajq9VtGjPZoRj/OTMALuoocriIu2mpKA97IWaloag7TepoYxc15KQ2JKhhhEHN77pG3u2XAyweUzfm39uyD4pp7TDxrmeKfe5jKaP/7BZUenS15Ve48v8qlxTnTVdV9H6rJCfLUz1NS4WDB2lPs/k00X+kZESLzTt4PO7z84zfhQjaFZG5vHXDuGnC8YX23+tRkbsv611o99cfN+kYNus/yI4puzAVimlzhtiCbu1kdMKbofw7iOGKqjUcmYpTUPUeR5LXLDtUmm3c6p75S6oW9KQD33j/rQJIi803ljGhFXa2sL09n0WfzQ2g=="},{"id":"C1-t","q":["C1-b-0","C1-b-0-0","C1-l-0-0","C1-b-0-1","C1-l-0-1","C1-b-0-2","C1-l-0-2","C1-b-1","C1-b-1-0","C1-l-1-0","C1-b-1-1","C1-l-1-1","C1-b-1-2","C1-l-1-2","C1-b-2","C1-b-2-0","C1-l-2-0","C1-b-2-1","C1-l-2-1","C1-b-2-2","C1-l-2-2"],"h":"Wie viele Felder hat jede Farbe? Teile durch 4. Für jeden Pfad nimmst du die zwei Äste mal.","c":"Re5/odceJ69uF7ORz166Gw+shIEfz48A3u87Zs/yHneMho35LiIlIhJtNzpcdvGg01Sv2f5bBlAt2VRRpkkdpSQdJJjITrnryrCjNTKbm5L6MYPzYMuSO+nRfYVZOpnZ91rKe8SqYym8CGkvDg2fLGvGRTqvg42sIAH57Fx/AfrNJaqKP7c9TG9aC57mnm2uzX0CTvLFJN2YTU7GSaFcqU1lWWLFyg=="},{"id":"C1-q1","q":["C1-q1"],"h":"Folge dem Pfad blau, dann blau, und nimm die Äste mal.","c":"Di0tPsYtNrd92zVUVy3HMkKmtkz/uKJEuy9h7n8="},{"id":"C1-q2","q":["C1-q2"],"h":"Welche Pfade haben zweimal dieselbe Farbe? Rechne jeden aus und addiere.","c":"w8wqBrQ/IFwglFeTM+uXIwSKSZLL1YTfMt5oze1vQvGVxdUi3IbMe59P+9im2jClt10R+roaUn5KeClLMZlLmfI6FCU6SmRYVnLA+3xlQZNcKMGkWfj9bW+twFmpBZHC/G1qp22vN7wW"},{"id":"C1-q3","q":["C1-q3"],"h":"Rechne zuerst das Gegenereignis „keinmal rot“ aus und ziehe es von 1 ab.","c":"ePsotpkNBz57+DPWSKxKgoFUxnEvSIcHHjHmG1byvncs2kkFco3X+cq3WyulVneFXZHOs/G43QEW6osqsCieEmAnIrW9GYFc/vErBcQQz9XyggvxV/qJA43nwe37xYMQYcHZeHUMbFMyoDIH1rro6r5ucOZyMMW1e9pQ82dI1rU="},{"id":"C2-t","q":["C2-b-0","C2-b-0-0","C2-l-0-0","C2-b-0-1","C2-l-0-1","C2-b-1","C2-b-1-0","C2-l-1-0","C2-b-1-1","C2-l-1-1"],"h":"Beim zweiten Zug ist eine Kugel weniger im Beutel. Welche Farbe hat jetzt eine Kugel weniger?","c":"kxir7mVBHnk/OLIi4Miy10B/6OO/Un8ipYZUdVb9mXg/mavGHIsmq/uWVYcu+L2IBJWqQT8Ieu3CxfhUTsthZfVq2CWVofu7+JevTFnAiBdATZ64eiQlUFuBYQxEPcMXThnjYSVPjc6HzX2T9TulWL4lVaLHGsGVDpplRPm8yOax8QDOQVSZhvC0CoMNA0RWnlA0n0KkuKcxGXdC7dzZ5t385aQXjArUJCYNS1UQjBBDJ88CpQuHLP5SrhtLDNTtdKSbsbRv8Ah6z5UAxuMxEMRFOOAbd4El8kLDBEw="},{"id":"C2-q1","q":["C2-q1"],"h":"Pfad rot, dann rot: Äste malnehmen.","c":"qAFI7A7mRJVhNoXImi17qccZ1okfqz0wSw=="},{"id":"C2-q2","q":["C2-q2"],"h":"Zwei Pfade passen: erst rot dann grün, oder erst grün dann rot. Beide ausrechnen und addieren.","c":"5clBHr2CoWJZb3Qz8QUGgWu9hepiivvRti0cYieZ/aGyNwM0r6hq3w8I3Qtk62G2K2RaKa9f/s5xE65q8IOtu2KMooOaUu/C4A=="},{"id":"C3-t","q":["C3-b-0","C3-b-0-0","C3-l-0-0","C3-b-0-1","C3-l-0-1","C3-b-1","C3-b-1-0","C3-l-1-0","C3-b-1-1","C3-l-1-1"],"h":"Kein Tor = 1 minus Treffer. Bei jedem Pfad die Äste malnehmen.","c":"AM/7PS3rtaNv3MWh4QjANQA/y04qVGaa7OPB+xDOu/cqk35ui4ychyVCmz/XXwsdhXEIe9L+pF1OK7iWX5OlGLpoz4sgXC0rex2Zo/u86n6tR7SbvpGV3dgIMNdh5A0lBowxVwVEWiOihfQfOJBhYtZxv7jaB0LjN+tGjZBshAAjxcpR298Qb3kFipsRYQZKGreGlA8i4NLWayeMJPlnLVk="},{"id":"C3-q1","q":["C3-q1"],"h":"Pfad Treffer, dann Treffer.","c":"mV2T5cWjY7yduzHBbE+8x7iQYREV+M6oQqAAIchqkas="},{"id":"C3-q2","q":["C3-q2"],"h":"Genau einmal: Welche zwei Pfade passen? Addieren.","c":"PyY+pREUj9Y8bly+45QKBs2Qfk32gTI032CQgZVONnS8/pCm6CCr4eYcq+NnBAv5ZwYYr813N+RH"},{"id":"C3-q3","q":["C3-q3"],"h":"„Höchstens ein Treffer“ heißt 0 oder 1 Treffer. Was ist das Gegenteil?","c":"+L0V5z5vCYOeNNuq7TsFHQqmZ9bOatzO4zVbNY7L0ZjxZbqQ41xmvX6vNkLIMnHVvnANgx02Qm1byFXmDZJ3D6jRMbKYxaBO7VJa8NrfWs8TYa0CDBOr2PPsPVhU8g=="},{"id":"C4-q1","q":["C4-q1"],"h":"Wie viele Ergebnisse hat die Münze, wie viele der Würfel? Jede Münzseite passt zu jeder Augenzahl.","c":"2ulASWKzkOQvGFqriwHuXtiaEmjVuRsLfIDX5jOXtQ5yENMqABq7/6tGbcSJDaOxZ8lttpkiuYpJkBxmHnVWWGWqEASEvtMXHTEZP+VlXxJmhWNRklX8RMM="},{"id":"C4-q2","q":["C4-q2"],"h":"P(Kopf) mal P(Augenzahl größer als 4). Dann kürzen.","c":"kmhyi/h/J00lY1GL+pedsncvbTp0J17dsJ9JlYCHH5DpjoETYlCLi+CB5WZxB+64hy6rk2YnOJY1ka6c+xL/a6JiRqIv"},{"id":"C4-q3","q":["C4-q3"],"h":"P(Zahl) mal P(Augenzahl höchstens 3). Dann kürzen.","c":"fc08mXonglJWidExgMIUKCr0qAAH/L7RBKQwN23kKl+zi0J6mu+DQsNK7FVESHWj9FcJVDyP7epHUNzIfUbGviMP5FH6PWqvMWyFaA=="},{"id":"D2-a","q":["D2-a"],"h":"„Kleiner als 5“: Gehört die 5 selbst dazu?","c":"FPL8JAur2NW4MpG4EMnQq66FFVT3nBO02t8bALL30OUehC+RMPGa76o3LgWUmm/6xFgutZxZvmfe1TnOuSrN7lek0fhFAqoK5hz1g0Q="},{"id":"D2-pa","q":["D2-pa"],"h":"Anzahl in A geteilt durch 15. Kann man kürzen?","c":"tYpMhPTseFm0SjHWAu41DF2dxlcgjL/Ydo6EnmC9mJl6LCo957tnGlMVyp6OvIYcglULkJ0vpQ=="},{"id":"D2-g","q":["D2-g","D2-pg"],"h":"Das Gegenereignis enthält ALLE Nummern, die nicht in A sind. Ist die 5 dabei? Und die 15?","c":"OFQRX+7gpY9i2ie2fbsx9S6uKdCozlKJF6TGbjk8WnXKUzZxK9RwkGhOihzBFTvJi4SLdpwTUCHYQhCKIRYicKyaNIl5OXfdJmLYWBopzA+wp/zsIM4HZWSNnup10IsZpBgsZuwhRF902VMGfb1MkA=="},{"id":"D3","q":["D3"],"h":"Hat ein Würfel ein Gedächtnis?","c":"y/jpKFuwAjTq9CvW6VyAHTrkwbTm3XJBUJxCTYNN5tN3991dVHl4B5oOj03obbdQjj3KJuALWSRH3LLERC+ur4Rr/8LosjwKaPcXLIW4+ZIPRXyoIybYUHA6ZyF1MmbO/A=="},{"id":"D5-t","q":["D5-b-0","D5-b-0-0","D5-l-0-0","D5-b-0-1","D5-l-0-1","D5-b-0-2","D5-l-0-2","D5-b-1","D5-b-1-0","D5-l-1-0","D5-b-1-1","D5-l-1-1","D5-b-1-2","D5-l-1-2","D5-b-2","D5-b-2-0","D5-l-2-0","D5-b-2-1","D5-l-2-1","D5-b-2-2","D5-l-2-2"],"h":"Wie viele Felder hat jede Farbe? Teile durch 6. Pfade malnehmen.","c":"+nDeR3hztwZmQSiih6fcBQ5HBOwj6bqHOUDwqMIEUMyZi19E0iIIJnwscUNDa2QmOvVqP6mT52uKvS0u7f+b4ywlugWKhavkqUQZNv/o91KNOKlrunPW1207W5FyPep+H4Rvmq2R1aHWMEzgyqalS8/7N3VXJU0="},{"id":"D5-c","q":["D5-c"],"h":"Pfad rot, dann blau: Äste malnehmen.","c":"XrTNlfKfp8F56uj/b8UwNFQ="},{"id":"D5-d","q":["D5-d"],"h":"Welche Pfade haben zweimal dieselbe Farbe? Ausrechnen, gleichnamig machen, addieren.","c":"LPpvdsbL1/0Wxsawv2GIFHsVCCLo348m6Ip+kKb9agPpDlIdLbbPoU7jZkDEDYAcoZtNkmzExHvFbgOqti3vm5uCgz8Igerh66HH3pLIczfuZr17bQXdE3BBX5HqrFVdaWyudl/ovH7Is5vReYDs"},{"id":"BG-1","q":["BG-1"],"h":"Ein einzelner Ausgang des Experiments – oder eine Beschreibung, zu der mehrere Ausgänge passen?","c":"Pl5Vzts1AXr9vavD8nvQxrUB0DWYI4EwnAAsOT/N8WMi+UZqSxhoUhqyGZazR5cuw/R+ViUyrjRTblRU+1J9uK29WTtR+uPXc4kk+aG49G5EdYFw2rTwNY/yjrH36QBBnQtamlgHF4+5krOUs8Mjm7XwVRY9EtQ="},{"id":"BG-2","q":["BG-2"],"h":"Passen hier mehrere Augenzahlen? Dann ist es mehr als ein einzelnes Ergebnis.","c":"sfOju0ixvJJrT1qP/CdxEsIYSHVUaTH7eAwBD7c/OKg9OUrWa3DXeilZVcNxkZCNqy/Isp3NHyHZKtawgCPmgusx4I2hV/nIZ8Hw09VTwS5D+xopntSHRG+HvRQnRbZM881UzZZLdJva"},{"id":"BG-3","q":["BG-3"],"h":"Kann das beim normalen Würfel überhaupt passieren?","c":"ZRhxed0oDzgziLmz8Euk9cROuZR7nleoYfchIMxUyP5udBD6StDWPVtLhPzuxKYQbd+kR8sbmhF3FVt/LiOuuYJWw+kkrqclj12WbMNsS1tLvacddfA="},{"id":"BG-4","q":["BG-4"],"h":"Passiert das bei jedem Wurf?","c":"xgtaCv48ZEIh5XVsYNM60/HZpNsIlQfbsefZeAvPXrPIp7wkUs1gEKCuNlzOQBLWMeieJxi1Irxu0XQDYKdA1Udh9UMw/rUHtoe/SM8CS3U5N/+sXZe1Og=="},{"id":"BG-5","q":["BG-5"],"h":"Das ist eine Liste von ALLEN möglichen Ausgängen.","c":"4X6Zh8H20b3+53JrIBM8nqlcF4Lrodm4H85oyBKDwRrrHnEzQH1+Vv2NqxSsaIYcHIDgyu7rMNtm76O6uKGiUgHTFyuMsrqqg258MnkDye4="},{"id":"LP-1","q":["LP-1"],"h":"Laplace heißt: Alle Ergebnisse sind gleich wahrscheinlich. Ist das hier so?","c":"cojYJmDnJVX5XnQaXLWFGc1/p2EVq//cA5w+QJ8ENixkW1/faOvziKD/Wdgsggt0FP+bKGd2o3PYovE2ob0v7DeKN3CSdzyVnVSg3vD5JA=="},{"id":"LP-2","q":["LP-2"],"h":"Landet eine Reißzwecke genauso oft auf der Spitze wie auf dem Kopf?","c":"AQpH1FH1I3138paHpzZNTMcVqJ3vraR2J4OHghOnOEDeP3imPAikRa/Do9jjAs6Yfler/MBD0G94xU4jDZ00Qbj7/L9tgb5TGPXJZNjV13Em7lIC6WcWxSw3MCRfJt6MMINycf9VN/+HpItCQEGG6RtdiUEjGx986YVCO6y5l0oN0oOLtyRhZKjYJVM5Kt/D5PL7Ydg="},{"id":"LP-3","q":["LP-3"],"h":"Sind die Felder gleich groß?","c":"LmQQ2CQ5bFixL6a8iOv7mSUJw5/rk8SbONAfIpLHB80dTsfo7gdaM1TGKMHpgMkzplGrb8EBIAfux6S1E5yAAahZV1a1blo2mrUZ9N5eBflw7NT+yMNAU7pAz9fiOJncZK9h/+yzt9DSOQ2aQHPprGrb3QnhNvxDEA=="},{"id":"LP-4","q":["LP-4"],"h":"Sind Kopf und Zahl gleich wahrscheinlich?","c":"C0LWoftXYtfGTXcAnVQgz7Ws63OqQYcCfDKimyj7cUpaHA/92KyRvYQpwoqLQ8bnZTdDHijU7cBg3uwu05155zrE5bJ+w+c4OeaBLyrxVg=="},{"id":"LP-5","q":["LP-5"],"h":"Das Ergebnis ist die Farbe. Gibt es von jeder Farbe gleich viele Kugeln?","c":"kmtVEauXc9+ZX1pTTjko5Gp3COKWOlHVAURFxV5ZoFV7ETEqvlJ5SOptnxPUfM/iKU2ETM2V+tKU1NekqqXqqPvl9DnXE8Z1MhKLozRPxv/F7hy1Z9zXplwt6/GDGpecGLKYg9UsZOrAChyV4oVBPRlHvh8D0q8roo8Hqt6xjVp0/9ls"},{"id":"W20-a","q":["W20-as","W20-ap"],"h":"Schreibe zuerst alle passenden Zahlen von 1 bis 20 auf. Dann: Anzahl geteilt durch 20.","c":"AOUrz+68YIOerdHqNLssmt3QmTfqFSVgQpsrmlAToqcXkeH1/ZVO5pQr2+Yut4tp+/McGi2yuBYAldXWQ+8="},{"id":"W20-b","q":["W20-bs","W20-bp"],"h":"Gehe die Sechserreihe durch, bis du über 20 kommst.","c":"90kUdS+fBDVMYJkTL874aDPaDvMh2lTdHwEZUoEgtH/KgB6nsx9a9ELIJU0lJX8yD4umzYEhIdQ="},{"id":"W20-c","q":["W20-cs","W20-cp"],"h":"Gehe die Siebenerreihe durch, bis du über 20 kommst.","c":"fWf3sfFJqR8c1mxyH8ZmiglbSHQ8jG4RcDRZguGxxSIgHlOot1kNDLM8Nw=="},{"id":"W20-d","q":["W20-ds","W20-dp"],"h":"Quadratzahlen sind 1·1, 2·2, 3·3, … Welche sind höchstens 20?","c":"BV9ePVKBaHTJRPi/NKs8hYkq+kzpUe4qNcIOwPAOSlL8QZrT4O4PDdVqw9+SN66zqqw="},{"id":"W20-e","q":["W20-es","W20-ep"],"h":"„oder“: Sammle die Fünferreihe und die Achterreihe bis 20. Jede Zahl nur einmal!","c":"MLiy3c5ZLIdmZyu5AAZ+U8j9cReChT05MHakqXFdQ+qZuToTBKgChvdnyCNGKTfybfrpbPTk/WfuJCBrQ7BFKEwI9CWdFAJPTkXK"},{"id":"W20-f","q":["W20-fs","W20-fp"],"h":"Primzahlen haben genau zwei Teiler. Die 1 ist keine Primzahl.","c":"TYTSlSGRfmqKn5PEfwvBjzveiQ4P3FTT/v6cW5eds+g59Eb6R7ljoVShkXiaKqjwGAYFy05JHQWsfm9Zv/vVLT3ilF3ePMGBuGk="},{"id":"MU-a","q":["MU-a"],"h":"Zähle zuerst alle Murmeln. Dann: blaue geteilt durch alle.","c":"W7wNTcXPrb0bkrWYtiWKWgIjX4AREN00cCmaO/i0gDYWzuP4GU7RDYuj5JbNeSLlv0aGC/lbOqahq4E7HGP9N4c="},{"id":"MU-b","q":["MU-b"],"h":"Gelbe Murmeln geteilt durch alle Murmeln.","c":"wsPMnHTJc3aqM6L7fU5VQwE1UiL9gbwdV+ZfkRhwSA=="},{"id":"MU-c","q":["MU-c"],"h":"„oder“: lila und rote Murmeln zusammenzählen.","c":"UPb5EQbs0jjTRYqNiLcHZMidPrm/V5ESTfVTvwQvAI8tb0Uo8w=="},{"id":"MU-d","q":["MU-d"],"h":"„keine lila“ ist das Gegenereignis zu „lila“.","c":"aJ47Bu0CdQRVcjZ1bn+VJYpFeZ1kyBUNX4EWfd9c1EHJ3NmhK0qxZn3ctzRYaILmeh9xYkpQmiiAVtD/jX5wmaxpQkDiU/bw8x2IDkqSWl3Bs0v/bkALs2vUEa/uszoFNf/qsOUTHQLubRk1"},{"id":"GR-t","q":["GR-b-0","GR-b-0-0","GR-l-0-0","GR-b-0-1","GR-l-0-1","GR-b-0-2","GR-l-0-2","GR-b-1","GR-b-1-0","GR-l-1-0","GR-b-1-1","GR-l-1-1","GR-b-1-2","GR-l-1-2","GR-b-2","GR-b-2-0","GR-l-2-0","GR-b-2-1","GR-l-2-1","GR-b-2-2","GR-l-2-2"],"h":"Wie viele der 4 Felder tragen die 1, die 2, die 3? Teile durch 4. Pfade malnehmen.","c":"wn+PEzz9Z+N/d7Zm+tR3WD1HHhBE89UFfg3NMLCv8pZNa7SPFMqzWwxcvLlOAKT9W2vtD0jKQ6xDhfeYqt2KJ8gUIB7lP67UzARWgdsxgQ+wyigU8eai2KxPM5qZ+QPCX54477BXxNpd0SAfe7lCLg057Y4R/yoTcfiiywhJ3ymC0B9mbo7Wv3yANiiqA3ILFxcvWfAG+Xuo85om3hwCgkf/mMPwfLNA2XYf9HSRKcC22fg="},{"id":"GR-s","q":["GR-s2","GR-s3","GR-s4","GR-s5","GR-s6"],"h":"Suche für jede Summe alle Pfade, die passen, und addiere ihre Wahrscheinlichkeiten. Kontrolle: Alles zusammen ergibt 1.","c":"wtSMIkMKiAjSGZt6inCEneC25vtp4X1YKTHZpR6uPBdp8gtWU+tyb3K3r9rz+bt+sbtZjAcJPTlJlB43wVXeZSo9B4UwjEBYPvp0yU4/3y3xolp8zN4Ov/WgB7s4ge2AxocA/0KVE+44RuMn8soNuLVCs0KAdg4D9ibIzMl+4C4B+DPYEFJd3sfCK3kuk0WZC1MZTTFBZ2UomzDIlSJoQx36gUEnsoKcVz/ZJTaY0aYJuuGGFhAHg7kz2RQ2gX42QnNFZWUMgQ=="},{"id":"GR-c","q":["GR-c"],"h":"Größer als 4 heißt Summe 5 oder 6. Nimm die Werte aus deiner Tabelle.","c":"wRJOc+aEMZzuhpRyIro3ItMPhT7gGUlbaQiGHI3JwhZorvrgP81bkjsip9XInA=="},{"id":"GR-d","q":["GR-d"],"h":"Was ist die größte Summe, die man mit zwei Drehungen schaffen kann?","c":"zUgO1Y9Ai3whUCkDA/x7H8rvadEQHM60NTjFLZ6O1OksV13Egm5IVJ8JETg0aZcKdDgycRkq4JvZhs3oM4ZIgcvu1gzF06GqZqRyI3C3"},{"id":"MI-n","q":["MI-n1","MI-n2","MI-n3"],"h":"Kein Tor = 1 minus Treffer. 90 % = 0,9.","c":"DBL7tHkfK1xtoGoceokhV+x1lVkUK2wFSCSczZtXkfN5tw05sSQ/+d9ZRi9TjDVse+LfKZ2gT2GBILQTIGPjnMXoIdidBHr4PJUdgnhtLRUUqlZ32VH+tjpJ/DA="},{"id":"MI-b","q":["MI-b"],"h":"Pfad T, T, T: alle drei Treffer-Wahrscheinlichkeiten malnehmen.","c":"68w6w1+ms6PKlGTDmyXWg48ZNL/5FR9HYUmAvYXN6B+FS4H+rLXKOA2m"},{"id":"MI-c","q":["MI-c"],"h":"„Höchstens ein Tor“ heißt: kein Tor oder genau ein Tor. Zähle bei jedem Pfad die T.","c":"Ob9M7+yyCfP/aNcUXos6bEDngenL92oXAKQQr0OsM42bitv84VB2hS7OdgX5VGeHuwv0TsWDTtWJ9OzI2NuTLi6Ir1037Q=="},{"id":"MI-d","q":["MI-d"],"h":"Rechne jeden der vier Pfade aus (malnehmen) und addiere sie.","c":"KVz7feEB/q+CB+E3E38jhCBPJBmc0sKPIABTEwjmRJdhx3aCIe7koTYrilj+882CgvMOplY7VmbIN4unpMUhwJk1zQrbiuMMGExfa6fdhezv4Uclojq1s+BKe3g7+CX1koIvcuFuGuOr9pbcycjYjcsyBGxk/lIkq+tzNuR854bXOArqtByu4Fv6fnk6XeqZEvulqtA/ZOi/DZWDgVSqLM+N"},{"id":"DA-1","q":["DA-1"],"h":"Ist ein Winkel genau 90°? Größer als 90°? Oder sind alle kleiner?","c":"jhJZOBfGs/OalLbWMHYrmzbkd37FfcKtKCY4qDvGyPxoqly+zOvFsHxGjSy5jDs2osIrDAw="},{"id":"DA-2","q":["DA-2"],"h":"Schau, ob ein Winkel genau 90° hat.","c":"bjIQpL3SPHUv3R0ZRuIQLDAnXs7xgsdUzoQr5TKwU7A="},{"id":"DA-3","q":["DA-3"],"h":"Gibt es einen Winkel über 90°?","c":"kOd5N7Hz5tXJC3sjBZpbQ+4p5lb1bPg0oc/x72yKjLU5pKGlJTnIUdv/4K29+zxd"},{"id":"DA-4","q":["DA-4"],"h":"Wie viele Seiten sind gleich lang?","c":"AxMm50xgmhA8AnG2hQe4Ty2L5nSbbfYxCUfM7xIGXJaxtnN6X+am3KztDGPfpNE+"},{"id":"DA-5","q":["DA-5"],"h":"Wie viele Seiten sind gleich lang?","c":"LspnKPJANh7E/iPLCxq9fLHVefBWbuye+7K/RaWmcdg7etS7CRtrPeg+sYGNmfl2BEgLwsfrFiM="},{"id":"DA-6","q":["DA-6"],"h":"Sind irgendwelche Seiten gleich lang?","c":"rXL+gYfhyxK+vkhPwlfnZ09lVhyEqZxxUE/cekW4MkWeYYOMIxP7r2N7VPnX/Q=="},{"id":"DA-7","q":["DA-7"],"h":"Rechne: Wie viel Grad bleiben für den dritten Winkel übrig, wenn zwei schon 90° haben?","c":"r4xjwyB+KXGGV7/MjqQw0iqKRNt5e9VrpiiYxLKzDlRBtEtG9ZxPz5RsdMgKwDJ7+Zy9GEpNWm9MdnI3cWf6njFUYiGAKcj9aoiMgRLJy5lJ6Y84yA=="},{"id":"DW-1","q":["DW-1"],"h":"Alle drei Winkel ergeben zusammen 180°. Ziehe die bekannten Winkel von 180° ab.","c":"DUPE/32xr0yagG6D04dbkujrB09yzCmHuWkoAi/wvj2szD5e"},{"id":"DW-2","q":["DW-2"],"h":"180° minus die beiden bekannten Winkel.","c":"fyRbBB/C60eyZR6zcg9Bakg3RXEiKmPM/cdugxDHkHWEAUmJ"},{"id":"DW-3","q":["DW-3"],"h":"Addiere die drei Winkel. Kommt 180° heraus?","c":"6Eg0tDi72ZPlq0D4YXlR6nFeGT5T3q0ahUTSNxWlaobv7QBMiZvbz6eAJ8sduSOy10uoA6GwYwcjA8F6kknNTjwVlwl/N6ZA"},{"id":"DW-4","q":["DW-4"],"h":"Addiere die drei Winkel. Kommt 180° heraus?","c":"uRXFFezOpzYE2FerIDuGuCDdtKVAvWv5tq5W5KUEJigLZthP8POQFQstk2c6RkeEJRZ39Dbh79pFsMwOhc4/"},{"id":"DU-1","q":["DU-1"],"h":"Addiere die zwei kürzesten Seiten. Ist das mehr als die längste?","c":"aWDRR1z3bfX6xN0OIRftCsEN1X+AxDjl0SCiCBRYCU+dYXhZ+ba5zCaCekVkLXQH+Yw/CdsONtpgpkgP+IFcQNCCWE/xPV0YtDFkeenFPQtJKQ=="},{"id":"DU-2","q":["DU-2"],"h":"Addiere die zwei kürzesten Seiten. Ist das mehr als die längste?","c":"7vwhgH5PZ1l7mMCm49ucFBrYu/L5diizGmWKYSTd+qqD7Pi3bRpz"},{"id":"DU-3","q":["DU-3"],"h":"Addiere die zwei kürzesten Seiten. Ist das MEHR als die längste, oder nur gleich?","c":"S0vQg5VJwe9q5xomXgrwz59hjIxlzxk0g35sCp4fpwLeMV2xrKg2mWJ3obAHGVHvrGqD9IEBbESDeZAIdtWvm++2GxBQYmA4SL4B/AScmCmrWBDkuyyxXDr35ps7Vm9elsHJ3gnqV0nz8UGdWr4/Nqaw9A=="},{"id":"DU-4","q":["DU-4"],"h":"Addiere die zwei kürzesten Seiten.","c":"IWBXYDVfDvr3ET4HYRp7gBkAjs0Gr7a0/DMymvAc7v5WYqDGi4bZk8vIeiAgyWk3zsA8AykcW+k1q0ScFjNuPqINlExS"},{"id":"DU-5","q":["DU-5"],"h":"Die zwei kürzeren Seiten zusammen müssen länger sein als die längste. Probiere: Was passiert mit 4 + x und 9?","c":"ZxWXAjriHLULpHTduOMJ1EIsaStTD690c/V5rD3UmcQpmu6D/hBzsFmBtcpVhqOIDXDqvKXuu1OzA0QSS3mnD+SZHJBI"},{"id":"DS-1","q":["DS-1"],"h":"Der größte Winkel liegt gegenüber der längsten Seite. Welche Seite ist die längste?","c":"wRNPiNHiXOOc0ys0Yzc+b5PUvoU2pFaGYCZNmG/DTWsk+Y26wwg80rIlmkAI/Oha1D/fn8bjpJ7pRAjKhwHoxhovPVWDgs3k0ol4j8HrSSmndANJCssC7VwWjok="},{"id":"DS-2","q":["DS-2"],"h":"Der kleinste Winkel liegt gegenüber der kürzesten Seite.","c":"1qjGwMsLBI6UrO0kTYWG35tCupU8reUK+K2G7vqnbhyOnaOR3Y1h7bXBortKvrbFKDTws8Zcnn1zSDt2dkVAYlUc01OzdvgtaIqxOc2daMlSVrgmxzA9"},{"id":"DS-3","q":["DS-3"],"h":"Gegenüber vom größten Winkel liegt die längste Seite.","c":"JlBabfqFeHcdNPD0uA2a0z3t3cJVINC60N6jseXvqGNXAXQqvi8IyriONXKnQR1fybEVbkW+zgMg3URc8tVJBmwyhZhls8wdu+beH3IR/vx96CD8iR45RIkoxjY="},{"id":"DS-4","q":["DS-4"],"h":"Ein Winkel über 90° ist immer der größte Winkel im Dreieck. Welche Seite müsste dann die längste sein?","c":"WP9owa/2QJp45AXajURsZax88ZUtselEcPxcLtgrVeMm+AOlIpqNoYjz51URkxbTwSWyAfNtt7jd2jE3Z+8qLcXlBEm44w0j8Nskqr6ajXLi3a+X//s4ibFeUhQrrJri9v9wGuzn4sgZXzvKDDT9/FKhrwHWjs+RunrrZNqs7/dzDvHLZli11EshuiwPw2eT08fuD4g="},{"id":"DB-1","q":["DB-1"],"h":"Beide Basiswinkel sind gleich. Ziehe beide von 180° ab.","c":"upLAuLv5UeFLq5b2OaB0UQEXv3qhTmIw+Uax8IB/5Q=="},{"id":"DB-2","q":["DB-2"],"h":"Ziehe den Winkel an der Spitze von 180° ab und teile den Rest durch 2.","c":"K6qg4SxTtCMVlaTjIcti0RLIEEvOZFHStR17d32ALrQJxURojfrXmhC5GjrtAmJ9EHME/+er/Sh8a4V6"},{"id":"DB-3","q":["DB-3"],"h":"Der Winkel an der Spitze ist 90°. Was bleibt für die zwei gleichen Basiswinkel?","c":"qenrW5LIHqWbXhzyqxonyixqcPiVtl2Bf02V56FYsyM0/RT3sGkUwjt0uxWnkWAlWQKmKcaGHMqqh3k="},{"id":"DB-4","q":["DB-4"],"h":"Rechne die zwei Basiswinkel zusammen. Wie viel bleibt für die Spitze?","c":"gVnA/pngryEq7bkCwvZoVujwc2TlX1pRZepa13Y6RqDNwIEPBpQhd/kavOybZTOZObXi42ROZbD49aAYe5ucDuQrRWpdc6I9GKrkBqVh3DhQWJINEvnt/HU="},{"id":"FA1-1","q":["FA1-1"],"h":"A = g · h : 2. Erst malnehmen, dann halbieren.","c":"qQVamObqwkhszdDiP3xRIEE9cnj2huwLKdWs/bhk87W31g=="},{"id":"FA1-2","q":["FA1-2"],"h":"A = g · h : 2.","c":"xSFnp3t8jM1N9Aky3Zl3M9pQ4SQVybFz+jZ2+tJAEP6zMeJ9wg=="},{"id":"FA1-3","q":["FA1-3"],"h":"Im rechtwinkligen Dreieck ist eine Kathete die Grundseite und die andere die Höhe.","c":"d2LomUt6d/cx8QnaklUR22L7D/bU6eMzMXQSIwAIh2C59+YGOj8="},{"id":"FA1-4","q":["FA1-4"],"h":"A = g · h : 2.","c":"9+IcNxureqMf1zTpmKe3b30PdEpOzBa+VEiPIAc1zYzClFFc"},{"id":"FA2-1","q":["FA2-1"],"h":"Formel umstellen: h = 2 · A : g.","c":"klP7d2acmiuDW3JVC05lvvMryrfqVCguC48VSeojXRf4dJwKiAasbaHkrt9wcWUMe2FPxf92XFLfe0o="},{"id":"FA2-2","q":["FA2-2"],"h":"Formel umstellen: g = 2 · A : h.","c":"An5RiFYBS99rdk+Z9dYm6yxETP5VjGhG9RTEGg5ucmdC96h4QHA9RPOPxsV/BleqWxYvEWKMV2NY5J8="},{"id":"FA2-3","q":["FA2-3"],"h":"h = 2 · A : g.","c":"n/e25Sw/mt875auO6FmMvc1vQEknTANYi2IfSlF15OgTMw=="},{"id":"FA2-4","q":["FA2-4"],"h":"g = 2 · A : h.","c":"o4SkMnM1IbBkuDJNQw6LRw+SZh4u6jk41UnOqqHl/oZebrlPbA=="},{"id":"PY1-1","q":["PY1-1"],"h":"Die Hypotenuse liegt gegenüber vom rechten Winkel. Ihr Quadrat steht allein auf einer Seite.","c":"ce3OYD6EAgdePcy+uPYZf44jGE5aIpfS3Edh8eTMNxH+EbIodmMD0iCCIH0mqFwXM23wiG++frbynEEb4UPLChd19hbjI1NvzydhRZTtxde6NrNwF0G/qC4="},{"id":"PY1-2","q":["PY1-2"],"h":"Suche den rechten Winkel. Welche Seite liegt ihm gegenüber?","c":"IOxv666L0+YZPMx1QvVIs3iljQP0yJshVzDEAsaWZ44ZAAN9eO50A/S+clnfUxXtNAxeo0NWn+W7gvOWUTzQlymrQ5T1Az6HQJAcXTsNBGLfvlH1GnGQLOnW+rPKUVUroKh/nfjxacRJpw=="},{"id":"PY1-3","q":["PY1-3"],"h":"Starte mit e² = f² + g² und bringe f² auf die andere Seite.","c":"9xqHeaUWvsYaLmOY+/xiKG/dtmjR52msXK+pd7Y40b924UZ6j6xH4+GfPFzLWqBHPNRbz3HrZ0CttKr5YRze7fcsF+FPGeERWdGBtOaWMYdzQ/uPdqBwbbiqFyYRYUsuzPOol8AWXV0y60RNjcNtTK9A"},{"id":"PY1-4","q":["PY1-4"],"h":"Denk an das Bild: Wo ist der rechte Winkel, wo die lange schräge Seite?","c":"p6WosYcp75ps66ZLEidFKiTEAvcOfTcLdTRf9q4dM/3UFeOAvysfiq6XQN2jttYla5N6U3KA+eLMBbabap3jzYHPvXMYV9wHQ6CH4ogS/PacVtGT"},{"id":"PY2-1","q":["PY2-1"],"h":"Beide Katheten sind gegeben: c² = a² + b², dann Wurzel ziehen.","c":"qRqxYUpXIkhDSFW7kAShDG8U6KpvuSeT84p6hcbGALAVGqphCRlD1fBodUm29xliRKp9CCATDHcZu5xYb13Yqd6O"},{"id":"PY2-2","q":["PY2-2"],"h":"Die Hypotenuse ist gegeben (gegenüber vom rechten Winkel). Für die Kathete: Hypotenuse² minus Kathete².","c":"VqYe6C1c4G43LuvdKt6wB2cGv6cu6ebhWFjHY8L67RgKTDBDF5gxJc1Hus6gQn/S1holZMr3+Xedr1ZmwPkDSb07JK3Bs2EPDJmH9c4r7qxZyCbqoNeR1eaT1Rm2x+eoR0+fvztmb1ULBh/NDgIBukseJRb18w=="},{"id":"PY2-3","q":["PY2-3"],"h":"c² = a² + b². Die Wurzel ziehst du mit dem Taschenrechner (√-Taste) und rundest auf eine Stelle nach dem Komma.","c":"L9k6pYKMfJZwb3Rruv5PV2WFKdVhBY1LwFeZ1gqhVP7Z0/oJkOdReUVgI0qgvksyZHXQ1zqQ8HM74/UkjerD58dqC02CLZupNnAP"},{"id":"PY2-4","q":["PY2-4"],"h":"c² = a² + b², dann Wurzel.","c":"vnqPISGuXiPg7hUKKEH0xwJSATI+7sZyzFAGvkj9wIxl11UjWAulsJR2xY4RcKE1lV5A0Q=="},{"id":"PY2-5","q":["PY2-5"],"h":"Gesucht ist eine Kathete: Hypotenuse² minus Kathete².","c":"5XTJ239uZdwx+aqdaoogqlFWpdaE+Grl34sUpZZUpJLdoLcVVdqFGKWlgDuocezMA0F73f5/8yx24w=="},{"id":"PY2-6","q":["PY2-6"],"h":"Kathete gesucht: Hypotenuse² minus Kathete². Wurzel mit dem Taschenrechner, auf eine Stelle runden.","c":"Sz93d4R50qMIgQSOkTUH59aTFe1fpk1B53se3m06Jakf3ld7NFlVI/3FxkG8FSZcMpj3L5COIMk/r/ZcEX7iIN9yIT8="},{"id":"PY3-1","q":["PY3-1w","PY3-1h"],"h":"Die längste Seite ist die Hypotenuse. Gegenüber liegt der rechte Winkel. Prüfe: kurz² + kurz² = lang²?","c":"WAOat67H4VRd0pmV+q5fgiBMO0OJ8KJTO0sszgQsIP1RQnEznZymMDzSYJAqdyA1a2apjipBXopV04/3S5v15ozQyt/21U8I3c7hok7RfXF1UK/1Ap+4Aq5xF+on0ZSBQjuvCTn6zMImedM/i5eL5cuI5747eQ=="},{"id":"PY3-2","q":["PY3-2w","PY3-2h"],"h":"Welche Seite ist die längste?","c":"ha37nQ0M+hS45P3AT536jjyHyDmYFmtrDDMoYKWBC37K+gWeo4Os1hec38kAA99Dvpfticdmk7gDV7+roAK6BQSFVAGNgZywXuZj67FuArgwEHVUWC//Yg38umiC0AkZSMVzajTJTL/yuN+jYpmD67c2pmZl06FL/PU="},{"id":"PY3-3","q":["PY3-3w","PY3-3h"],"h":"Welche Seite ist die längste? Achtung, das ist hier nicht c!","c":"fJJUM6xh0RN9EH9jrSPOS03LsggMqsOYvVU3DGxouEzetSwTHQeL63Zgkl0DtEyksVWQYxT22DLheIE0yBpj8Ljdy+p7uvHECwtqomy/ZH+6tPBRByyk9RvH69xuf+088X+8XGX/2nK8268s+G7XnRues732QqRE0O9gFP57"},{"id":"PY3-4","q":["PY3-4w","PY3-4h"],"h":"Welche Seite ist die längste?","c":"orrqUth7+MqJZYxflIV4Sr8lUwtpOYLKHwQEgem9EeQLEkdnZG80Lhh6TBKcs5rS1gOjJTWIlZlEV5gPILDC8gfszpI/t27D6NmyhTqndd0nCMbR8tgCF8GiySfXzWnqbe0zfIhc0zQmQirtumPVyVJGmm0q3SVF9heS4xKYgl7HvDw="},{"id":"PY4-1","q":["PY4-1"],"h":"Mach eine Skizze: Wand, Boden und Leiter bilden ein rechtwinkliges Dreieck. Die Leiter ist die Hypotenuse.","c":"d4FHbY+a+Zx/r1RLU/Z+xzdZjFUYuTDSVK25v/0cHX3iVZTYQCeYLkpipnEwMFH3XxarMqXGDWg7liY4af7U8o8kB5GtySeR"},{"id":"PY4-2","q":["PY4-2"],"h":"Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke. Die Diagonale ist die Hypotenuse.","c":"u2JynyxwsUnGHpwthkQUBvCEvi93VDxSxpR3xVhgfwQ6dVQOM3Vz3OaeKqoPIDF759ZptutNqqCqiAA="},{"id":"D0-1","q":["D0-1"],"h":"Kann ein Würfel eine 7 zeigen?","c":"fTRPv0PAHazKb2HcizO3tSER2V0wsOXA49/07hJ1dWS0MNFsgGkT1b9xoKkoNyld8nRVB0cdZy3ZMO6lTUU="},{"id":"D0-2","q":["D0-2"],"h":"Passiert das bei jedem Wurf?","c":"ByJDRnOiH7zKu1ZPJcOlMrfwX+3J/+RNgDs0lRIhv7YMNrQgz8q5yIIgewJDgCrBLENW7gUsw48="},{"id":"D0-3","q":["D0-3"],"h":"Sind beide Ausgänge gleich wahrscheinlich?","c":"uZyj/A8gmjjSgI4ludtMwlMDUegJ3C2g6S8ox/xShjFsc7lZVDkLuLBcDUYPAwMEaXmK1Yq87yCfgcj3da8vLHQkKpB4bVuHUqH/H9r93TXjf6ynaDEGFkMRYA=="},{"id":"D6-1","q":["D6-1"],"h":"Dreiecksungleichung: Zwei Seiten zusammen müssen länger sein als die dritte.","c":"BXMg3cGNEPZbq3UIM34Y1bB8EWBOWdWkiRrxkooDh/uUb6k="},{"id":"D6-2","q":["D6-2"],"h":"Winkelsumme 180°.","c":"tJ5AiL1OFws5Lg+w/D+Ufd3/Crru95pn1v1RPReLEzlvBgor"},{"id":"D6-3","q":["D6-3"],"h":"Die Winkel sind 35°, 75° und dein γ. Ist einer 90° oder größer?","c":"xZhu/nQ9ACe9oZFMEhKvYBy/Ps7FFH428DwrhKLosTdrYV8i1GNd56LJ/QjkrNjUqiDH4PnVWIyIqhsddg=="},{"id":"D6-4","q":["D6-4"],"h":"Beide Basiswinkel sind gleich groß. 180° minus beide.","c":"pqTwoeBRHId6WxIDAFDd+yDhJUlQ7oJ0VKHqW6b7Ew=="},{"id":"D7-1","q":["D7-1"],"h":"A = g · h : 2.","c":"BRB0FFet6qaevfJbOaih2IcwTpusdBlYPQ=="},{"id":"D7-2","q":["D7-2"],"h":"h = 2 · A : g.","c":"omjwqFcY2gT2KuDR/rLsq81ZajwX+rJcTo3bGAM9zrA7RA=="},{"id":"D8-1","q":["D8-1"],"h":"Beide Katheten gegeben: c² = a² + b².","c":"mZVEs4CD/2p4Ti60c7S2qGzuPLdOJByNSIFv2tkBECUyXXmL34MF6RPaY0y1"},{"id":"D8-2","q":["D8-2"],"h":"Kathete gesucht: Hypotenuse² minus Kathete².","c":"wUEO26bHSORFE2YTo7mmNrNw3hhm8cwahhhuS4jvwfZS4zyLULC5F4BS5WVKKjxU/Q=="},{"id":"D8-3","q":["D8-3"],"h":"Prüfe mit Pythagoras: kurz² + kurz² = lang²?","c":"eJRfEKk8LerDaAaYwH1+PAqS70AKr7bA+pP3b2BCe6Q5mzEplT4RrzUl0dX7Kvn/j4T8UaWuUqspoK8V7JMQoys2Vlvm15U7zRU="}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const TREES={
+  GR:{a:['1','2','3'],c:['#e3362d','#11a058','#ef8a00']},
   C1:{a:['b','r','g'],c:['#1f45d4','#e3362d','#e0a800']},
   C2:{a:['r','g'],c:['#e3362d','#11a058']},
   C3:{a:['T','N'],c:['#11a058','#6b7290']},
   D5:{a:['r','b','g'],c:['#e3362d','#1f45d4','#11a058']}
 };
-const CHEERS=['Молодец, Нина! Ты супергерой! 🦸‍♀️','Супер, Нина! Вот это сила!','Ура! Нина, ты справилась!','Klasse, Nina! Du bist eine Superheldin!','Wow, Nina! Volltreffer!','Нина, ты гений вероятностей!','Perfekt, Nina! Mathe-Power!','Блестяще, Нина! Так держать!'];
-const KEY='nina-zufall-v1';
+const CHEERS=['Молодец, Нина! Ты супергерой! 🦸‍♀️','Супер, Нина! Вот это сила!','Ура! Нина, ты справилась!','Klasse, Nina! Du bist eine Superheldin!','Wow, Nina! Volltreffer!','Нина, ты гений математики!','Perfekt, Nina! Mathe-Power!','Блестяще, Нина! Так держать!'];
+const KEY='nina-mission-v2';
 let S={v:{},ch:{},net:[],done:{}};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(S,r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const hit=(q,v)=>!!(H[q]&&H[q].includes(hh(q+'|'+v)));
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg>';
+$$('.star').forEach(s=>s.innerHTML=STAR);
+$$('input.ans').forEach(i=>{if(!i.id)i.id=i.dataset.q;i.setAttribute('autocomplete','off')});
+$$('.ch[data-o]').forEach(g=>{g.innerHTML=g.dataset.o.split('|').map((o,i)=>`<button type="button" data-v="${i}"></button>`).join('');$$('button',g).forEach((b,i)=>b.textContent=g.dataset.o.split('|')[i])});
+const TASKS=$$('main section:not(#probe) [data-task]').map(t=>t.dataset.task);
 
 // trees
 for(const el of $$('.tree')){
   const id=el.dataset.t,a=TREES[id].a,c=TREES[id].c,n=a.length;
-  let h='<svg aria-hidden="true"></svg>';
-  h+=`<div class="node" style="background:#14183a" data-p="r">●</div>`;
+  let h='<svg aria-hidden="true"></svg><div class="node" style="background:#14183a" data-p="r">●</div>';
   a.forEach((x,i)=>{
     h+=`<div class="node" style="background:${c[i]}" data-p="1-${i}">${x}</div><input class="ans" data-k="n" data-q="${id}-b-${i}" id="${id}-b-${i}" aria-label="Ast ${x}" autocomplete="off">`;
     a.forEach((y,j)=>{h+=`<div class="node" style="background:${c[j]}" data-p="2-${i}-${j}">${y}</div><input class="ans" data-k="n" data-q="${id}-b-${i}-${j}" id="${id}-b-${i}-${j}" aria-label="Ast ${x} dann ${y}" autocomplete="off"><input class="ans leaf" data-k="n" data-q="${id}-l-${i}-${j}" id="${id}-l-${i}-${j}" placeholder="P(${x};${y})" aria-label="Pfad ${x};${y}" autocomplete="off">`});
@@ -420,7 +688,7 @@ for(const el of $$('.tree')){
 
 // urns
 const drawUrn=box=>{const b=+$('.ub',box).value||0,y=+$('.uy',box).value||0,bw=$('.bowl',box);
-  bw.innerHTML='<span class="ball b"></span>'.repeat(Math.min(b,40))+'<span class="ball y"></span>'.repeat(Math.min(y,40))};
+  bw.innerHTML='<span class="ball b"></span>'.repeat(Math.min(Math.max(b,0),40))+'<span class="ball y"></span>'.repeat(Math.min(Math.max(y,0),40))};
 for(const box of $$('.urnbox')){
   const q=box.dataset.q;
   box.insertAdjacentHTML('beforeend',`<div class="bowl" aria-hidden="true"></div><div class="urnin"><label>blau<input class="ub" id="${q}-ub" type="number" min="0" max="40" inputmode="numeric"></label><label>gelb<input class="uy" id="${q}-uy" type="number" min="0" max="40" inputmode="numeric"></label></div>`);
@@ -435,17 +703,23 @@ drawNet();
 const setTool=t=>{tool=t;$$('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};setTool('1');
 $$('.tool').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.t)));
 net.addEventListener('click',e=>{const f=e.target.closest('.face');if(!f)return;const c=S.net[+f.dataset.i];
-  if(tool==='r')c.r=!c.r;else c.n=c.n===tool?'':tool;save();drawNet();$('[data-task="B5"]').querySelector('.fb').textContent=''});
+  if(tool==='r')c.r=!c.r;else c.n=c.n===tool?'':tool;save();drawNet();$('[data-task="B5"] .fb').textContent=''});
 
-// restore values
+// restore
 for(const i of $$('input[id]'))if(S.v[i.id]!=null)i.value=S.v[i.id];
 $$('.urnbox').forEach(drawUrn);
-const paintCh=g=>{const v=S.ch[g.dataset.q];$$('button',g).forEach(b=>b.setAttribute('aria-pressed',String(v!=null&&String(v)===b.dataset.v)))};
+const msSet=q=>new Set(String(S.ch[q]||'').split(',').filter(Boolean));
+const paintCh=g=>{const q=g.dataset.q;
+  if(g.classList.contains('ms')){const s=msSet(q);$$('button',g).forEach(b=>b.setAttribute('aria-pressed',String(s.has(b.dataset.v))));return}
+  const v=S.ch[q];$$('button',g).forEach(b=>b.setAttribute('aria-pressed',String(v!=null&&String(v)===b.dataset.v)))};
 $$('.ch').forEach(paintCh);
 
 document.addEventListener('input',e=>{const t=e.target;if(!t.id)return;S.v[t.id]=t.value;save();t.classList.remove('ok','bad','kurz');
   const box=t.closest('.urnbox');if(box){drawUrn(box);box.classList.remove('ok','bad')}});
-document.addEventListener('click',e=>{const b=e.target.closest('.ch button');if(!b)return;const g=b.parentElement;S.ch[g.dataset.q]=b.dataset.v;save();g.classList.remove('ok','bad');paintCh(g)});
+document.addEventListener('click',e=>{const b=e.target.closest('.ch button');if(!b)return;const g=b.parentElement,q=g.dataset.q;
+  if(g.classList.contains('ms')){const s=msSet(q);s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);S.ch[q]=[...s].sort((x,y)=>x-y).join(',')}
+  else S.ch[q]=b.dataset.v;
+  save();g.classList.remove('ok','bad');paintCh(g)});
 
 // checking
 const evIn=el=>{const raw=el.value.trim();if(!raw)return'empty';const q=el.dataset.q,k=el.dataset.k;
@@ -453,7 +727,7 @@ const evIn=el=>{const raw=el.value.trim();if(!raw)return'empty';const q=el.datas
   const f=frac(raw,k==='p');if(!f)return'bad';if(!hit(q,f.v))return'bad';return el.dataset.red&&f.unred?'kurz':'ok'};
 const evUrn=box=>{const ub=$('.ub',box).value,uy=$('.uy',box).value;if(ub===''&&uy==='')return'empty';const b=+ub||0,y=+uy||0;
   if(b<0||y<0||b+y===0)return'bad';return hit(box.dataset.q,frac(b+'/'+(b+y)).v)?'ok':'bad'};
-const evCh=g=>{const v=S.ch[g.dataset.q];if(v==null)return'empty';return hit(g.dataset.q,String(v))?'ok':'bad'};
+const evCh=g=>{const v=S.ch[g.dataset.q];if(v==null||v==='')return'empty';return hit(g.dataset.q,String(v))?'ok':'bad'};
 const evNet=()=>{const c=k=>S.net.filter(k).length;return c(f=>f.n==='1')===3&&c(f=>f.n==='2')===2&&c(f=>f.n==='3')===1&&c(f=>f.r)===2&&c(f=>f.n==='1'||f.r)===4?'ok':'bad'};
 const mark=(el,r)=>{el.classList.remove('ok','bad','kurz');if(r!=='empty')el.classList.add(r)};
 function checkIn(root){const res=[];
@@ -462,19 +736,7 @@ function checkIn(root){const res=[];
   $$('.ch',root).forEach(g=>{const r=evCh(g);mark(g,r);res.push(r)});
   return res}
 
-const toast=$('#toast');let tt;
-const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)};
-const cv=$('#cf'),cx=cv.getContext('2d');let parts=[];
-const burst=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;
-  const col=['#ffcc1f','#1f45d4','#e3362d','#11a058','#ffffff'];
-  parts=Array.from({length:110},()=>({x:innerWidth/2,y:innerHeight*.7,vx:(Math.random()-.5)*14,vy:-Math.random()*15-6,s:Math.random()*7+4,c:col[Math.random()*5|0],r:Math.random()*6,life:0}));
-  const step=()=>{cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;p.life++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);cx.restore()});
-    parts=parts.filter(p=>p.y<cv.height+20&&p.life<140);if(parts.length)requestAnimationFrame(step);else cx.clearRect(0,0,cv.width,cv.height)};step()};
-
-const ring=()=>{const n=TASKS.filter(t=>S.done[t]).length,L=2*Math.PI*86;$('#ring').setAttribute('stroke-dasharray',`${L*n/12} ${L}`);$('#cnt').textContent=`${n} / 12`;
-  TASKS.forEach(t=>{const a=$(`[data-task="${t}"]`);if(a)a.classList.toggle('done',!!S.done[t])})};
-ring();
-
+// explanations
 const getEl=q=>document.getElementById(q)||$(`[data-q="${q}"]`);
 const stOf=el=>el.classList.contains('ok')||el.classList.contains('kurz')?'r':el.classList.contains('bad')?'w':'e';
 const valOf=(q,el)=>{if(el.classList.contains('ch'))return String(S.ch[q]);
@@ -486,8 +748,10 @@ function explain(root,force,netOk){
     const first=u.q.length?getEl(u.q[0]):$('#net');if(!first||!root.contains(first))continue;
     const host=first.closest('.tree')||first.closest('.urnbox')||first.closest('li');
     let ex=document.getElementById('ex-'+u.id);
-    if(!ex){ex=document.createElement('div');ex.id='ex-'+u.id;if(host&&!host.classList.contains('tree'))host.appendChild(ex);else(host||first).insertAdjacentElement('afterend',ex)}
-    let st;if(!u.q.length)st=[netOk?'r':'w'];else st=u.q.map(q=>stOf(getEl(q)));
+    if(!ex){ex=document.createElement('div');ex.id='ex-'+u.id;
+      if(u.id==='GR-s')$('[data-q="GR-s6"]').closest('.row').insertAdjacentElement('afterend',ex);
+      else if(host&&!host.classList.contains('tree'))host.appendChild(ex);else(host||first).insertAdjacentElement('afterend',ex)}
+    const st=u.q.length?u.q.map(q=>stOf(getEl(q))):[netOk?'r':'w'];
     ex.className='ex';ex.textContent='';
     if(st.every(x=>x==='r')){
       const key=u.q.length?u.id+'|'+u.q.map(q=>valOf(q,getEl(q))).join('|'):u.id+'|net';
@@ -496,45 +760,62 @@ function explain(root,force,netOk){
     else ex.remove();
   }
 }
+
+const toast=$('#toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)};
+const cv=$('#cf'),cx=cv.getContext('2d');let parts=[];
+const burst=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;
+  const col=['#ffcc1f','#1f45d4','#e3362d','#11a058','#ffffff'];
+  parts=Array.from({length:110},()=>({x:innerWidth/2,y:innerHeight*.7,vx:(Math.random()-.5)*14,vy:-Math.random()*15-6,s:Math.random()*7+4,c:col[Math.random()*5|0],r:Math.random()*6,life:0}));
+  const step=()=>{cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;p.life++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);cx.restore()});
+    parts=parts.filter(p=>p.y<cv.height+20&&p.life<140);if(parts.length)requestAnimationFrame(step);else cx.clearRect(0,0,cv.width,cv.height)};step()};
+
+const ring=()=>{const n=TASKS.filter(t=>S.done[t]).length,T=TASKS.length,L=2*Math.PI*86;$('#ring').setAttribute('stroke-dasharray',`${L*n/T} ${L}`);$('#cnt').textContent=`${n} / ${T}`;
+  TASKS.forEach(t=>{const a=$(`[data-task="${t}"]`);if(a)a.classList.toggle('done',!!S.done[t])})};
+ring();
+
 $$('.chk').forEach(btn=>btn.addEventListener('click',()=>{
   const task=btn.closest('.task'),id=task.dataset.task,fb=$('.fb',task);
-  let res=checkIn(task);if(task.dataset.net)res.push(evNet());explain(task,false,evNet()==='ok');
+  const res=checkIn(task);const netOk=task.dataset.net?evNet()==='ok':false;if(task.dataset.net)res.push(netOk?'ok':'bad');
+  explain(task,false,netOk);
   fb.className='fb';
   if(res.every(r=>r==='ok')){const first=!S.done[id];S.done[id]=1;save();ring();burst();
-    const m=CHEERS[Math.random()*CHEERS.length|0];say(m);fb.classList.add('g');fb.textContent=first?'Alles richtig! Stern verdient.':'Alles richtig!';
-    if(TASKS.every(t=>S.done[t]))setTimeout(()=>say('Нина, все 12 звёзд! Ты настоящий супергерой! Jetzt die Probe-LEK!'),3400)}
+    say(CHEERS[Math.random()*CHEERS.length|0]);fb.classList.add('g');fb.textContent=first?'Alles richtig! Stern verdient.':'Alles richtig!';
+    if(TASKS.every(t=>S.done[t]))setTimeout(()=>say('Нина, все звёзды собраны! Ты настоящий супергерой! Jetzt die Probe-LEK!'),3400)}
   else if(res.includes('kurz')&&!res.includes('bad')&&!res.includes('empty')){fb.classList.add('o');fb.textContent='Fast perfekt! Die orangen Brüche stimmen, aber kürze sie noch.'}
   else if(res.includes('empty')&&!res.includes('bad')){fb.classList.add('o');fb.textContent='Bisher alles gut! Es fehlen noch Antworten.'}
-  else{fb.classList.add('r');fb.textContent=(task.dataset.net&&res.at(-1)==='bad'?'Das Würfelnetz passt noch nicht. Zähle die Flächen nach. ':'')+'Noch nicht ganz: schau dir die roten Felder an. Du schaffst das!'}
+  else{fb.classList.add('r');fb.textContent=(task.dataset.net&&!netOk?'Das Würfelnetz passt noch nicht. ':'')+'Noch nicht ganz: Schau dir die roten Felder und die Tipps an. Du schaffst das!'}
 }));
 
 // Probe-LEK
-const probe=$('#probe');let tleft=35*60,tid=null;
+const probe=$('#probe'),TOTAL=40*60;let tleft=TOTAL,tid=null;
 const tshow=()=>{const m=Math.floor(tleft/60),s=tleft%60;$('#tm').textContent=`${m}:${String(s).padStart(2,'0')}`};
 $('#tstart').addEventListener('click',()=>{if(tid){clearInterval(tid);tid=null;$('#tstart').textContent='Weiter';return}
   $('#tstart').textContent='Pause';tid=setInterval(()=>{tleft--;tshow();if(tleft<=0){clearInterval(tid);tid=null;$('#tm').textContent='Zeit um!';$('#tstart').textContent='Start'}},1000)});
-$('#treset').addEventListener('click',()=>{clearInterval(tid);tid=null;tleft=35*60;tshow();$('#tstart').textContent='Start';
-  $$('input',probe).forEach(i=>{i.value='';delete S.v[i.id];i.classList.remove('ok','bad','kurz')});$$('.urnbox',probe).forEach(b=>{b.classList.remove('ok','bad');drawUrn(b)});
+$('#treset').addEventListener('click',()=>{clearInterval(tid);tid=null;tleft=TOTAL;tshow();$('#tstart').textContent='Start';
+  $$('input',probe).forEach(i=>{i.value='';delete S.v[i.id];i.classList.remove('ok','bad','kurz')});
   $$('.ch',probe).forEach(g=>{delete S.ch[g.dataset.q];g.classList.remove('ok','bad');paintCh(g)});$$('.ex',probe).forEach(e=>e.remove());save();$('#score').classList.remove('on');$('#dfb').textContent=''});
-const G=[[1,['D1-1']],[1,['D1-2']],[1,['D1-3']],[1,['D2-om']],[1,['D2-a']],[1,['D2-b']],[1,['D2-pa']],[1,['D2-pb']],[1,['D2-g']],[1,['D2-pg']],[2,['D3']],[1,['D4-1']],[1,['D4-2']],[1,['D4-3']],[2,['D5-c']],[1,['D5-d']]];
+const G=[[1,['D0-1']],[1,['D0-2']],[1,['D0-3']],[1,['D2-a']],[1,['D2-pa']],[1,['D2-g']],[1,['D2-pg']],[2,['D3']],[1,['D5-c']],[1,['D5-d']],
+  [1,['D6-1']],[1,['D6-2']],[1,['D6-3']],[1,['D6-4']],[1,['D7-1']],[2,['D7-2']],[2,['D8-1']],[2,['D8-2']],[1,['D8-3']]];
 $('#submit').addEventListener('click',()=>{
   if(tid){clearInterval(tid);tid=null;$('#tstart').textContent='Weiter'}
   checkIn(probe);explain(probe,true);
-  const st=q=>{const el=document.getElementById(q)||$(`[data-q="${q}"]`,probe);return el.classList.contains('ok')};
+  const st=q=>{const el=getEl(q);return!!el&&el.classList.contains('ok')};
   let p=0;G.forEach(([be,qs])=>{if(qs.every(st))p+=be});
   const br=[],lf=[];[0,1,2].forEach(i=>{br.push('D5-b-'+i);[0,1,2].forEach(j=>{br.push(`D5-b-${i}-${j}`);lf.push(`D5-l-${i}-${j}`)})});
-  if(lf.every(st))p+=3;else if(lf.filter(st).length>=6)p+=1.5;
   if(br.every(st))p+=2;else if(br.filter(st).length>=8)p+=1;
-  const note=p>=22?1:p>=18.5?2:p>=13.5?3:p>=10?4:p>=3.5?5:6;
-  $('#sbig').textContent=`${p} von 23 BE`;
-  $('#stext').textContent=`Das wäre ungefähr die Note ${note}. `+(note<=2?'Нина, ты супергерой! Du bist bereit für die LEK!':note<=3?'Gut gemacht, Nina! Schau dir die roten Felder an, dann klappt es noch besser.':'Nicht aufgeben, Nina! Übe die roten Stellen noch einmal in Teil A bis C.');
+  if(lf.every(st))p+=2;else if(lf.filter(st).length>=5)p+=1;
+  const r=p/27,note=r>=.96?1:r>=.8?2:r>=.6?3:r>=.44?4:r>=.15?5:6;
+  $('#sbig').textContent=`${p} von 27 BE`;
+  $('#stext').textContent=`Das wäre ungefähr die Note ${note}. `+(note<=2?'Нина, ты супергерой! Du bist bereit für die LEK!':note<=3?'Gut gemacht, Nina! Lies die gelben Tipps, dann klappt es noch besser.':'Nicht aufgeben, Nina! Übe die Missionen mit den gelben Tipps noch einmal.');
   $('#score').classList.add('on');if(note<=2){burst();say('Молодец, Нина! Ты супергерой! 🦸‍♀️')}
   $('#score').scrollIntoView({behavior:'smooth',block:'center'});
 });
 tshow();
 
 // routing
-const go=()=>{const h=location.hash.slice(1),id=['teil-a','teil-b','teil-c','probe'].includes(h)?h:'teil-a';
+const IDS=['m1','m2','m3','m4','m5','m6','probe'];
+const go=()=>{const h=location.hash.slice(1),id=IDS.includes(h)?h:'m1';
   $$('main section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.dispatchEvent(new Event('resize'))};
 window.addEventListener('hashchange',()=>{go();$('nav').scrollIntoView({block:'start'})});go();
